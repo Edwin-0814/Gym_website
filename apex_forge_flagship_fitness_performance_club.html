@@ -1,0 +1,2246 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEX FORGE — Built For Power. Engineered For Results.</title>
+
+  <!-- Google Fonts: Syne (Display) & Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            carbon: '#121216',
+            graphite: '#1A1A22',
+            volt: '#D4FF00',
+            coral: '#FF2E54',
+            cyber: '#00F0FF',
+          },
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          boxShadow: {
+            'volt-glow': '0 0 35px -5px rgba(212, 255, 0, 0.35)',
+            'coral-glow': '0 0 30px -5px rgba(255, 46, 84, 0.35)',
+            'cyber-glow': '0 0 30px -5px rgba(0, 240, 255, 0.3)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Dark Canvas & Custom Scrollbar */
+    body {
+      background-color: #09090B;
+      color: #F4F4F5;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272A;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4FF00;
+    }
+
+    /* Subtle Tech Grid Background */
+    .bg-grid-pattern {
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    /* Glassmorphism Utility */
+    .glass-panel {
+      background: rgba(18, 18, 22, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Kinetic Glow Animations */
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.75; transform: scale(1.06); }
+    }
+    .animate-pulse-glow {
+      animation: pulseGlow 6s ease-in-out infinite;
+    }
+
+    /* Custom Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.1);
+      height: 6px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #D4FF00;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(212, 255, 0, 0.6);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+
+    /* Toast Slide Animation */
+    @keyframes slideInRight {
+      from { transform: translateX(120%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .toast-enter {
+      animation: slideInRight 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-volt selection:text-obsidian">
+
+  <!-- =========================================================
+       LAYER 1: TOP URGENCY BANNER + UTILITY-FIRST STICKY HEADER
+       ========================================================= -->
+  <!-- Live Countdown Urgency Bar -->
+  <div class="bg-gradient-to-r from-coral via-[#E11D48] to-coral text-white text-xs sm:text-sm font-semibold py-2.5 px-4 relative z-50">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center">
+      <span class="inline-flex items-center gap-1.5 uppercase tracking-wider">
+        <span class="w-2 h-2 rounded-full bg-volt animate-ping"></span>
+        LAUNCH OFFER: <span class="text-volt font-extrabold">₹2,500 OFF</span> ANNUAL PASS + 2 FREE PT SESSIONS
+      </span>
+      <span class="inline-flex items-center gap-1.5 bg-obsidian/40 px-2.5 py-0.5 rounded-full font-mono text-xs border border-white/15">
+        ENDS IN <span id="countdown-timer" class="text-volt font-bold">04:59:59</span>
+      </span>
+      <button onclick="openCheckoutWithPromo()" class="underline underline-offset-4 hover:text-volt transition-colors font-bold cursor-pointer">
+        Claim Now →
+      </button>
+    </div>
+  </div>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo + City Selector -->
+        <div class="flex items-center gap-4 sm:gap-6">
+          <a href="#" class="flex items-center gap-2.5 group">
+            <div class="w-9 h-9 rounded-lg bg-volt flex items-center justify-center text-obsidian shadow-volt-glow group-hover:scale-105 transition-transform">
+              <i data-lucide="zap" class="w-5 h-5 fill-obsidian stroke-obsidian"></i>
+            </div>
+            <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-white">
+              APEX <span class="text-volt">FORGE</span>
+            </span>
+          </a>
+
+          <!-- Interactive City Selector -->
+          <div class="relative hidden sm:block">
+            <label for="city-selector" class="sr-only">Select City</label>
+            <div class="flex items-center gap-1.5 bg-carbon border border-white/10 hover:border-volt/50 rounded-full px-3 py-1.5 transition-colors">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-volt"></i>
+              <select id="city-selector" onchange="handleCityChange(this.value)" class="bg-transparent text-xs font-semibold text-zinc-200 focus:outline-none cursor-pointer pr-1">
+                <option value="Bengaluru" class="bg-carbon text-white">Bengaluru</option>
+                <option value="Mumbai" class="bg-carbon text-white">Mumbai</option>
+                <option value="Coimbatore" class="bg-carbon text-white">Coimbatore</option>
+                <option value="Chennai" class="bg-carbon text-white">Chennai</option>
+                <option value="Hyderabad" class="bg-carbon text-white">Hyderabad</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-zinc-300">
+          <a href="#clubs" class="hover:text-volt transition-colors">Clubs</a>
+          <a href="#classes" class="hover:text-volt transition-colors">Classes</a>
+          <a href="#trainers" class="hover:text-volt transition-colors">Trainers</a>
+          <a href="#plans" class="hover:text-volt transition-colors">Plans</a>
+          <a href="#calculator" class="hover:text-volt transition-colors">Macro Calc</a>
+          <a href="#faq" class="hover:text-volt transition-colors">FAQ</a>
+        </nav>
+
+        <!-- High-Contrast Dual CTAs -->
+        <div class="hidden sm:flex items-center gap-3">
+          <a href="#trial-form" class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold border border-white/20 text-white hover:border-volt hover:text-volt transition-all">
+            Free Trial
+          </a>
+          <a href="#plans" class="px-5 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-volt text-obsidian hover:bg-[#e5ff55] shadow-volt-glow transition-all transform hover:-translate-y-0.5">
+            Join Now
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-zinc-300 hover:text-volt hover:bg-white/5 transition-colors" aria-label="Toggle Navigation">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-carbon/95 backdrop-blur-xl px-4 pt-4 pb-6 space-y-4">
+      <div class="flex items-center justify-between bg-obsidian/70 border border-white/10 rounded-xl px-3.5 py-2.5">
+        <span class="text-xs font-semibold text-zinc-400 flex items-center gap-2">
+          <i data-lucide="map-pin" class="w-4 h-4 text-volt"></i> Active City
+        </span>
+        <select id="mobile-city-selector" onchange="handleCityChange(this.value)" class="bg-transparent text-sm font-bold text-volt focus:outline-none">
+          <option value="Bengaluru" class="bg-carbon text-white">Bengaluru</option>
+          <option value="Mumbai" class="bg-carbon text-white">Mumbai</option>
+          <option value="Coimbatore" class="bg-carbon text-white">Coimbatore</option>
+          <option value="Chennai" class="bg-carbon text-white">Chennai</option>
+          <option value="Hyderabad" class="bg-carbon text-white">Hyderabad</option>
+        </select>
+      </div>
+      <div class="grid grid-cols-2 gap-2 text-sm font-semibold">
+        <a href="#clubs" onclick="toggleMobileMenu()" class="p-3 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-200">Clubs</a>
+        <a href="#classes" onclick="toggleMobileMenu()" class="p-3 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-200">Classes</a>
+        <a href="#trainers" onclick="toggleMobileMenu()" class="p-3 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-200">Trainers</a>
+        <a href="#plans" onclick="toggleMobileMenu()" class="p-3 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-200">Plans</a>
+        <a href="#calculator" onclick="toggleMobileMenu()" class="p-3 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-200 col-span-2">Macro Calc</a>
+      </div>
+      <div class="flex gap-3 pt-2">
+        <a href="#trial-form" onclick="toggleMobileMenu()" class="flex-1 text-center py-3 rounded-xl border border-white/20 font-bold text-sm text-white">Free Trial</a>
+        <a href="#plans" onclick="toggleMobileMenu()" class="flex-1 text-center py-3 rounded-xl bg-volt font-extrabold text-sm text-obsidian">Join Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       LAYER 2: ABOVE-THE-FOLD HERO SECTION
+       ========================================================= -->
+  <section class="relative min-h-[88vh] flex flex-col justify-between overflow-hidden bg-obsidian bg-grid-pattern">
+    <!-- Atmospheric Background Image + Dark Gradient Overlay -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1920&q=80"
+        alt="Apex Forge Performance Gym"
+        onerror="this.style.display='none'"
+        class="w-full h-full object-cover object-center opacity-30 mix-blend-luminosity"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/80 to-obsidian/40"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/70 to-transparent"></div>
+      <!-- Kinetic Radial Accents -->
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-volt/20 rounded-full blur-[120px] animate-pulse-glow"></div>
+      <div class="absolute bottom-10 -left-24 w-96 h-96 bg-coral/20 rounded-full blur-[130px] animate-pulse-glow"></div>
+    </div>
+
+    <!-- Main Hero Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-12 w-full my-auto">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-bold uppercase tracking-widest text-volt mb-6">
+          <span class="w-2 h-2 rounded-full bg-volt"></span>
+          Now Open in <span id="hero-city-badge" class="text-white">Bengaluru</span> & 4 Major Hubs
+        </div>
+
+        <h1 class="font-display font-extrabold text-5xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.02] text-white uppercase">
+          Built For Power.<br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-volt via-[#EAFF7A] to-cyber">
+            Engineered For Results.
+          </span>
+        </h1>
+
+        <p class="mt-6 text-base sm:text-lg text-zinc-300 max-w-xl leading-relaxed">
+          Experience India's most advanced athletic training clubs. Calibrated Olympic lifting platforms, contrast therapy suites, live crowd telemetry, and elite coaching under one roof.
+        </p>
+
+        <!-- Dual Hero CTAs -->
+        <div class="mt-9 flex flex-wrap items-center gap-4">
+          <a href="#trial-form" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-volt text-obsidian font-extrabold text-sm sm:text-base shadow-volt-glow hover:bg-[#e5ff55] transition-all transform hover:-translate-y-0.5">
+            Claim 3-Day Free Pass
+            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </a>
+          <a href="#clubs" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-full glass-panel text-white font-bold text-sm sm:text-base hover:border-volt/60 hover:text-volt transition-all">
+            <i data-lucide="compass" class="w-5 h-5 text-cyber"></i>
+            Explore Clubs Nearby
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sleek Horizontal Trust / Stats Bar -->
+    <div class="relative z-10 border-t border-white/10 bg-carbon/70 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-volt/10 border border-volt/20 flex items-center justify-center text-volt shrink-0">
+              <i data-lucide="fingerprint" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-white">24/7 Biometric Access</p>
+              <p class="text-xs text-zinc-400">Train on your schedule</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-coral/10 border border-coral/20 flex items-center justify-center text-coral shrink-0">
+              <i data-lucide="dumbbell" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-white">Olympic Grade Turf</p>
+              <p class="text-xs text-zinc-400">Eleiko & Hammer Strength</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-cyber/10 border border-cyber/20 flex items-center justify-center text-cyber shrink-0">
+              <i data-lucide="activity" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-white">Live App Crowd Meter</p>
+              <p class="text-xs text-zinc-400">Real-time floor capacity</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-volt/10 border border-volt/20 flex items-center justify-center text-volt shrink-0">
+              <i data-lucide="star" class="w-5 h-5 fill-volt"></i>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-white">4.9★ Member Rated</p>
+              <p class="text-xs text-zinc-400">14,000+ active athletes</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LAYER 3: HYPER-LOCAL CLUB FINDER & LIVE CROWD METER
+       ========================================================= -->
+  <section id="clubs" class="py-20 sm:py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-volt">Hyper-Local Club Finder</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white uppercase mt-2">
+            Flagship Clubs in <span id="clubs-city-title" class="text-volt">Bengaluru</span>
+          </h2>
+          <p class="text-zinc-400 mt-2 max-w-xl text-sm sm:text-base">
+            Check live floor occupancy before you lace up. Switch cities anytime from the top bar.
+          </p>
+        </div>
+
+        <!-- Detect Nearest Club Button -->
+        <button id="detect-btn" onclick="detectNearestClub()" class="inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-full bg-carbon border border-cyber/40 text-cyber font-bold text-sm hover:bg-cyber/10 hover:shadow-cyber-glow transition-all cursor-pointer self-start md:self-auto">
+          <i data-lucide="crosshair" class="w-4 h-4"></i>
+          <span>Detect Nearest Club</span>
+        </button>
+      </div>
+
+      <!-- Dynamic Club Cards Grid -->
+      <div id="clubs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LAYER 4: INTERACTIVE TRAINING PROGRAMS & LIVE CLASS BOOKING
+       ========================================================= -->
+  <section id="classes" class="py-20 sm:py-24 bg-carbon/50 border-y border-white/5 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-coral">Live Studio Schedule</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white uppercase mt-2">
+            Signature <span class="text-transparent bg-clip-text bg-gradient-to-r from-coral to-volt">Training</span> Sessions
+          </h2>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="class-filters" class="flex flex-wrap gap-2">
+          <button onclick="filterClasses('All')" data-filter="All" class="class-filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-volt text-obsidian transition-all cursor-pointer">All</button>
+          <button onclick="filterClasses('Strength')" data-filter="Strength" class="class-filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-carbon border border-white/10 text-zinc-300 hover:border-volt/50 transition-all cursor-pointer">Strength</button>
+          <button onclick="filterClasses('HIIT & Sweat')" data-filter="HIIT & Sweat" class="class-filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-carbon border border-white/10 text-zinc-300 hover:border-volt/50 transition-all cursor-pointer">HIIT & Sweat</button>
+          <button onclick="filterClasses('Recovery & Mobility')" data-filter="Recovery & Mobility" class="class-filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-carbon border border-white/10 text-zinc-300 hover:border-volt/50 transition-all cursor-pointer">Recovery & Mobility</button>
+          <button onclick="filterClasses('Personal Training')" data-filter="Personal Training" class="class-filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-carbon border border-white/10 text-zinc-300 hover:border-volt/50 transition-all cursor-pointer">Personal Training</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Classes Grid -->
+      <div id="classes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FEATURED SECTION: ELITE TRAINERS & COACHING ROSTER
+       ========================================================= -->
+  <section id="trainers" class="py-20 sm:py-24 relative overflow-hidden">
+    <div class="absolute -top-24 left-1/4 w-96 h-96 bg-volt/10 rounded-full blur-[130px] pointer-events-none"></div>
+    <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-cyber/10 rounded-full blur-[130px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- Editorial Header + Coaching Stats Strip -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-volt">Elite Performance Coaches</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white uppercase mt-2">
+            Train With <span class="text-transparent bg-clip-text bg-gradient-to-r from-volt via-cyber to-coral">Champions</span>
+          </h2>
+          <p class="text-zinc-400 mt-3 text-sm sm:text-base">
+            Every APEX FORGE coach is vetted for clinical biomechanics, competitive pedigree, and proven client transformations. Click any dossier to inspect credentials and achievements.
+          </p>
+        </div>
+
+        <!-- 3-Stat Coaching Pedigree Strip -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+          <div class="glass-panel rounded-2xl px-4 py-3 text-center border border-volt/20">
+            <p class="font-display font-extrabold text-xl sm:text-2xl text-volt">100%</p>
+            <p class="text-[10px] sm:text-[11px] text-zinc-400 font-semibold uppercase tracking-wider mt-0.5">Intl. Certified</p>
+          </div>
+          <div class="glass-panel rounded-2xl px-4 py-3 text-center border border-coral/20">
+            <p class="font-display font-extrabold text-xl sm:text-2xl text-coral">15K+</p>
+            <p class="text-[10px] sm:text-[11px] text-zinc-400 font-semibold uppercase tracking-wider mt-0.5">Transformations</p>
+          </div>
+          <div class="glass-panel rounded-2xl px-4 py-3 text-center border border-cyber/20">
+            <p class="font-display font-extrabold text-xl sm:text-2xl text-cyber">PRO</p>
+            <p class="text-[10px] sm:text-[11px] text-zinc-400 font-semibold uppercase tracking-wider mt-0.5">National Specialists</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Specialty Filter Pills -->
+      <div id="trainer-filters" class="flex flex-wrap gap-2 mb-10">
+        <button onclick="filterTrainers('All')" data-tfilter="All" class="trainer-filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-volt text-obsidian transition-all cursor-pointer">All Coaches</button>
+        <button onclick="filterTrainers('Strength & Power')" data-tfilter="Strength & Power" class="trainer-filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-carbon border border-white/10 text-zinc-300 hover:border-volt/50 transition-all cursor-pointer">Strength & Power</button>
+        <button onclick="filterTrainers('HIIT & Conditioning')" data-tfilter="HIIT & Conditioning" class="trainer-filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-carbon border border-white/10 text-zinc-300 hover:border-coral/50 transition-all cursor-pointer">HIIT & Conditioning</button>
+        <button onclick="filterTrainers('Mobility & Rehab')" data-tfilter="Mobility & Rehab" class="trainer-filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-carbon border border-white/10 text-zinc-300 hover:border-cyber/50 transition-all cursor-pointer">Mobility & Rehab</button>
+        <button onclick="filterTrainers('Combat & Athletic')" data-tfilter="Combat & Athletic" class="trainer-filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-carbon border border-white/10 text-zinc-300 hover:border-coral/50 transition-all cursor-pointer">Combat & Athletic</button>
+        <button onclick="filterTrainers('Nutrition & Physique')" data-tfilter="Nutrition & Physique" class="trainer-filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-carbon border border-white/10 text-zinc-300 hover:border-cyber/50 transition-all cursor-pointer">Nutrition & Physique</button>
+      </div>
+
+      <!-- Dynamic 3-Column Trainers Grid -->
+      <div id="trainers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LAYER 5: TIERED MEMBERSHIP PRICING COMPARISON
+       ========================================================= -->
+  <section id="plans" class="py-20 sm:py-24 relative overflow-hidden">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-volt/5 rounded-full blur-[140px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-volt">Transparent Memberships</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white uppercase mt-2">
+          Choose Your <span class="text-volt">Forge</span> Tier
+        </h2>
+        <p class="text-zinc-400 mt-3 text-sm sm:text-base">
+          Showing regional pricing for <span id="pricing-city-label" class="text-white font-semibold">Bengaluru</span>. Zero hidden initiation fees. Pause anytime.
+        </p>
+
+        <!-- Billing Cycle Toggle -->
+        <div class="mt-8 inline-flex items-center p-1.5 rounded-full bg-carbon border border-white/10">
+          <button id="toggle-monthly" onclick="setBillingCycle('monthly')" class="px-5 py-2 rounded-full text-xs sm:text-sm font-bold text-zinc-400 hover:text-white transition-all cursor-pointer">
+            Monthly
+          </button>
+          <button id="toggle-annual" onclick="setBillingCycle('annual')" class="px-5 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-volt text-obsidian shadow-volt-glow transition-all cursor-pointer flex items-center gap-2">
+            Annual
+            <span class="px-2 py-0.5 rounded-full bg-obsidian text-volt text-[10px] uppercase tracking-wider">Save 25%</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3-Column Pricing Grid -->
+      <div id="pricing-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LAYER 6: INTERACTIVE FITNESS UTILITY (CALORIE, MACRO & BMI)
+       ========================================================= -->
+  <section id="calculator" class="py-20 sm:py-24 bg-carbon/60 border-y border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-cyber">Athletic Telemetry Engine</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white uppercase mt-2">
+          Calorie, Macro & <span class="text-cyber">BMI</span> Calculator
+        </h2>
+        <p class="text-zinc-400 mt-2 max-w-2xl text-sm sm:text-base">
+          Dial in your exact daily energy expenditure and precision macronutrient split based on your body composition and training goal.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Telemetry Input Controls -->
+        <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
+          <!-- Gender Toggle -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5">Biological Sex</label>
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" id="gender-male" onclick="setGender('male')" class="py-2.5 rounded-xl font-bold text-sm bg-volt text-obsidian transition-all cursor-pointer">Male</button>
+              <button type="button" id="gender-female" onclick="setGender('female')" class="py-2.5 rounded-xl font-bold text-sm bg-obsidian border border-white/10 text-zinc-300 hover:border-white/30 transition-all cursor-pointer">Female</button>
+            </div>
+          </div>
+
+          <!-- Age, Height, Weight Sliders -->
+          <div class="space-y-5">
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-2">
+                <span class="text-zinc-400 uppercase tracking-wider">Age</span>
+                <span class="text-white font-mono text-sm"><span id="val-age">27</span> yrs</span>
+              </div>
+              <input id="calc-age" type="range" min="16" max="75" value="27" oninput="calculateTelemetry()" class="w-full" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-2">
+                <span class="text-zinc-400 uppercase tracking-wider">Height</span>
+                <span class="text-white font-mono text-sm"><span id="val-height">176</span> cm</span>
+              </div>
+              <input id="calc-height" type="range" min="140" max="215" value="176" oninput="calculateTelemetry()" class="w-full" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-2">
+                <span class="text-zinc-400 uppercase tracking-wider">Weight</span>
+                <span class="text-white font-mono text-sm"><span id="val-weight">74</span> kg</span>
+              </div>
+              <input id="calc-weight" type="range" min="40" max="150" value="74" oninput="calculateTelemetry()" class="w-full" />
+            </div>
+          </div>
+
+          <!-- Activity Level -->
+          <div>
+            <label for="calc-activity" class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Activity Level</label>
+            <select id="calc-activity" onchange="calculateTelemetry()" class="w-full bg-obsidian border border-white/15 rounded-xl px-4 py-3 text-sm text-white font-medium focus:outline-none focus:border-volt">
+              <option value="1.2">Sedentary (Desk job, little exercise)</option>
+              <option value="1.375">Lightly Active (1–3 workouts/week)</option>
+              <option value="1.55" selected>Moderately Active (3–5 workouts/week)</option>
+              <option value="1.725">Very Active (6–7 intense sessions/week)</option>
+              <option value="1.9">Athlete (2x daily training)</option>
+            </select>
+          </div>
+
+          <!-- Training Goal -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5">Primary Goal</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="setCalcGoal('Fat Loss')" data-goal="Fat Loss" class="calc-goal-btn py-2.5 px-2 rounded-xl text-xs font-bold bg-obsidian border border-white/10 text-zinc-300 hover:border-volt/50 transition-all cursor-pointer">Fat Loss</button>
+              <button type="button" onclick="setCalcGoal('Recomp')" data-goal="Recomp" class="calc-goal-btn py-2.5 px-2 rounded-xl text-xs font-extrabold bg-cyber text-obsidian transition-all cursor-pointer">Recomp</button>
+              <button type="button" onclick="setCalcGoal('Lean Bulk')" data-goal="Lean Bulk" class="calc-goal-btn py-2.5 px-2 rounded-xl text-xs font-bold bg-obsidian border border-white/10 text-zinc-300 hover:border-volt/50 transition-all cursor-pointer">Lean Bulk</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Telemetry Dashboard Output -->
+        <div class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 border border-white/10 flex flex-col justify-between space-y-8">
+          <!-- Top Metrics Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-obsidian/80 border border-white/10 rounded-2xl p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-zinc-400">Body Mass Index</p>
+              <div class="flex items-baseline gap-2 mt-2">
+                <span id="out-bmi" class="font-display font-extrabold text-3xl text-white">23.9</span>
+                <span id="out-bmi-badge" class="text-xs font-bold px-2 py-0.5 rounded-full bg-cyber/15 text-cyber">Optimal</span>
+              </div>
+              <!-- BMI Visual Gauge -->
+              <div class="mt-3 h-2 w-full rounded-full bg-gradient-to-r from-cyber via-volt via-60% to-coral relative">
+                <div id="bmi-marker" class="w-3 h-3 rounded-full bg-white border-2 border-obsidian absolute top-1/2 -translate-y-1/2 shadow-md transition-all duration-300" style="left: 48%;"></div>
+              </div>
+            </div>
+
+            <div class="bg-obsidian/80 border border-white/10 rounded-2xl p-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-zinc-400">Maintenance (TDEE)</p>
+              <div class="flex items-baseline gap-1.5 mt-2">
+                <span id="out-tdee" class="font-display font-extrabold text-3xl text-zinc-200">2,680</span>
+                <span class="text-xs text-zinc-400 font-semibold">kcal</span>
+              </div>
+              <p class="text-[11px] text-zinc-500 mt-2">Daily energy burn baseline</p>
+            </div>
+
+            <div class="bg-obsidian/80 border border-volt/30 rounded-2xl p-5 shadow-volt-glow/20">
+              <p class="text-xs font-bold uppercase tracking-wider text-volt">Daily Target</p>
+              <div class="flex items-baseline gap-1.5 mt-2">
+                <span id="out-target" class="font-display font-extrabold text-3xl text-volt">2,680</span>
+                <span class="text-xs text-volt/80 font-semibold">kcal</span>
+              </div>
+              <p id="out-goal-note" class="text-[11px] text-zinc-400 mt-2">Engineered for Recomp</p>
+            </div>
+          </div>
+
+          <!-- Animated Macro Split Bars -->
+          <div class="space-y-5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold uppercase tracking-wider text-white">Precision Macro Split</h3>
+              <span class="text-xs text-zinc-400 font-mono">Updated in real time</span>
+            </div>
+
+            <!-- Protein -->
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1.5">
+                <span class="text-volt flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-volt"></span> Protein</span>
+                <span class="text-white font-mono"><span id="out-protein">190</span>g (<span id="pct-protein">30%</span>)</span>
+              </div>
+              <div class="w-full h-3 bg-obsidian rounded-full overflow-hidden border border-white/5">
+                <div id="bar-protein" class="h-full bg-volt rounded-full transition-all duration-500" style="width: 30%"></div>
+              </div>
+            </div>
+
+            <!-- Carbs -->
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1.5">
+                <span class="text-cyber flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cyber"></span> Carbohydrates</span>
+                <span class="text-white font-mono"><span id="out-carbs">295</span>g (<span id="pct-carbs">44%</span>)</span>
+              </div>
+              <div class="w-full h-3 bg-obsidian rounded-full overflow-hidden border border-white/5">
+                <div id="bar-carbs" class="h-full bg-cyber rounded-full transition-all duration-500" style="width: 44%"></div>
+              </div>
+            </div>
+
+            <!-- Fats -->
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1.5">
+                <span class="text-coral flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-coral"></span> Healthy Fats</span>
+                <span class="text-white font-mono"><span id="out-fats">77</span>g (<span id="pct-fats">26%</span>)</span>
+              </div>
+              <div class="w-full h-3 bg-obsidian rounded-full overflow-hidden border border-white/5">
+                <div id="bar-fats" class="h-full bg-coral rounded-full transition-all duration-500" style="width: 26%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTA to Transfer Goal to Trial Form -->
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10">
+            <p class="text-xs text-zinc-400">Want an InBody scan + custom nutrition blueprint?</p>
+            <button onclick="transferGoalToTrial()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white text-obsidian font-extrabold text-xs sm:text-sm hover:bg-volt transition-all cursor-pointer">
+              Get a Custom Training Plan for This Goal
+              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LAYER 7: SOCIAL PROOF, FAQ ACCORDION & 2-STEP TRIAL FORM
+       ========================================================= -->
+  <!-- Compact Member Results / Testimonials -->
+  <section class="py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-volt">Verified Athlete Results</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white uppercase mt-2">
+          Forged Inside <span class="text-volt">Apex</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-volt mb-3">
+              <i data-lucide="star" class="w-4 h-4 fill-volt"></i><i data-lucide="star" class="w-4 h-4 fill-volt"></i><i data-lucide="star" class="w-4 h-4 fill-volt"></i><i data-lucide="star" class="w-4 h-4 fill-volt"></i><i data-lucide="star" class="w-4 h-4 fill-volt"></i>
+            </div>
+            <p class="text-sm text-zinc-300 leading-relaxed">"The live crowd meter saves me 30 minutes every evening. Dropped 9% body fat in 14 weeks using the Indiranagar turf zone and cold plunge."</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+            <div>
+              <p class="text-sm font-bold text-white">Rohan Kulkarni</p>
+              <p class="text-xs text-zinc-400">Elite Member • Bengaluru</p>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-volt/10 text-volt">-9% BF</span>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-volt mb-3">
+              <i data-lucide="star" class="w-4 h-4 fill-volt"></i><i data-lucide="star" class="w-4 h-4 fill-volt"></i><i data-lucide="star" class="w-4 h-4 fill-volt"></i><i data-lucide="star" class="w-4 h-4 fill-volt"></i><i data-lucide="star" class="w-4 h-4 fill-volt"></i>
+            </div>
+            <p class="text-sm text-zinc-300 leading-relaxed">"Equinox-level aesthetics with actual calibrated Eleiko bars. My deadlift went from 95kg to 140kg with Coach Vikram's programming."</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+            <div>
+              <p class="text-sm font-bold text-white">Ananya Deshmukh</p>
+              <p class="text-xs text-zinc-400">Pro Athlete • Mumbai</p>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-coral/15 text-coral">+45kg PR</span>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-volt mb-3">
+              <i data-lucide="star" class="w-4 h-4 fill-volt"></i><i data-lucide="star" class="w-4 h-4 fill-volt"></i><i data-lucide="star" class="w-4 h-4 fill-volt"></i><i data-lucide="star" class="w-4 h-4 fill-volt"></i><i data-lucide="star" class="w-4 h-4 fill-volt"></i>
+            </div>
+            <p class="text-sm text-zinc-300 leading-relaxed">"Infrared sauna after a 6 AM HIIT class is unmatched. Seamless UPI Autopay billing and zero pushy sales vibes during my 3-day trial."</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+            <div>
+              <p class="text-sm font-bold text-white">Karthik Subramanian</p>
+              <p class="text-xs text-zinc-400">Elite Member • Coimbatore</p>
+            </div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-cyber/15 text-cyber">180d Streak</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion + Embedded 2-Step Trial Form -->
+  <section id="faq" class="py-16 sm:py-24 bg-carbon/40 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+        <!-- Left: Interactive FAQ Accordion with Micro-Feedback -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="mb-6">
+            <span class="text-xs font-bold uppercase tracking-widest text-volt">Got Questions?</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white uppercase mt-2">
+              Frequently Asked
+            </h2>
+          </div>
+
+          <div id="faq-list" class="space-y-3">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Right: 2-Step "Book Your Free Trial & Club Tour" Conversion Card -->
+        <div id="trial-form" class="lg:col-span-6 glass-panel rounded-3xl p-6 sm:p-8 border border-volt/25 shadow-volt-glow/10 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-40 h-40 bg-volt/10 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-volt">Zero-Commitment Pass</span>
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white uppercase mt-1">
+                Book Your 3-Day Free Trial
+              </h3>
+            </div>
+            <div id="trial-step-indicator" class="px-3 py-1 rounded-full bg-obsidian border border-white/15 text-xs font-mono font-bold text-volt">
+              STEP 1 / 2
+            </div>
+          </div>
+
+          <!-- Step 1 Form -->
+          <form id="trial-step-1" onsubmit="goToTrialStep2(event)" class="space-y-4">
+            <div>
+              <label for="trial-name" class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Full Name</label>
+              <input id="trial-name" type="text" required placeholder="e.g., Arjun Mehta" class="w-full bg-obsidian border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-volt transition-colors" />
+            </div>
+
+            <div>
+              <label for="trial-phone" class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Phone Number (WhatsApp Enabled)</label>
+              <input id="trial-phone" type="tel" required placeholder="+91 98765 43210" class="w-full bg-obsidian border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-volt transition-colors" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="trial-club" class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Preferred Club</label>
+                <select id="trial-club" class="w-full bg-obsidian border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-volt">
+                  <!-- Auto-synced with selected city -->
+                </select>
+              </div>
+
+              <div>
+                <label for="trial-goal" class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Primary Goal</label>
+                <select id="trial-goal" class="w-full bg-obsidian border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-volt">
+                  <option value="Fat Loss">Fat Loss & Conditioning</option>
+                  <option value="Recomp">Body Recomposition</option>
+                  <option value="Lean Bulk">Strength & Lean Bulk</option>
+                  <option value="Recovery">Mobility & Recovery</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="trial-coach" class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Preferred Coach (Optional 1-on-1 Assessment)</label>
+              <select id="trial-coach" class="w-full bg-obsidian border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-volt transition-all">
+                <!-- Populated dynamically via JS -->
+              </select>
+            </div>
+
+            <button type="submit" class="w-full py-4 rounded-xl bg-volt text-obsidian font-extrabold text-sm uppercase tracking-wider hover:bg-[#e5ff55] shadow-volt-glow transition-all cursor-pointer flex items-center justify-center gap-2 mt-2">
+              Continue to Slot Selection
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+            <p class="text-[11px] text-zinc-500 text-center">Instant digital pass. No credit card required.</p>
+          </form>
+
+          <!-- Step 2 Form -->
+          <form id="trial-step-2" onsubmit="generateTrialPass(event)" class="hidden space-y-5">
+            <div>
+              <label for="trial-date" class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Select Preferred Start Date</label>
+              <input id="trial-date" type="date" required class="w-full bg-obsidian border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-volt" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Preferred Time Slot</label>
+              <div class="grid grid-cols-3 gap-3">
+                <button type="button" onclick="selectTimeSlot('Morning (6AM–10AM)')" data-slot="Morning (6AM–10AM)" class="slot-btn p-3 rounded-xl border border-volt bg-volt/15 text-volt text-xs font-bold text-center cursor-pointer transition-all">
+                  Morning<br /><span class="text-[10px] opacity-80">6AM–10AM</span>
+                </button>
+                <button type="button" onclick="selectTimeSlot('Afternoon (12PM–4PM)')" data-slot="Afternoon (12PM–4PM)" class="slot-btn p-3 rounded-xl border border-white/10 bg-obsidian text-zinc-300 text-xs font-bold text-center cursor-pointer transition-all">
+                  Afternoon<br /><span class="text-[10px] opacity-70">12PM–4PM</span>
+                </button>
+                <button type="button" onclick="selectTimeSlot('Evening (5PM–9PM)')" data-slot="Evening (5PM–9PM)" class="slot-btn p-3 rounded-xl border border-white/10 bg-obsidian text-zinc-300 text-xs font-bold text-center cursor-pointer transition-all">
+                  Evening<br /><span class="text-[10px] opacity-70">5PM–9PM</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex gap-3 pt-2">
+              <button type="button" onclick="backToTrialStep1()" class="px-5 py-3.5 rounded-xl border border-white/15 text-zinc-300 font-bold text-sm hover:text-white cursor-pointer">
+                Back
+              </button>
+              <button type="submit" class="flex-1 py-3.5 rounded-xl bg-volt text-obsidian font-extrabold text-sm uppercase tracking-wider hover:bg-[#e5ff55] shadow-volt-glow transition-all cursor-pointer">
+                Generate 3-Day VIP Pass
+              </button>
+            </div>
+          </form>
+
+          <!-- Generated Digital 3-Day VIP Trial Pass -->
+          <div id="trial-pass-result" class="hidden">
+            <div class="bg-gradient-to-br from-obsidian via-[#16161C] to-obsidian border border-volt/50 rounded-2xl p-5 sm:p-6 relative overflow-hidden">
+              <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
+                <div>
+                  <span class="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-volt text-obsidian">3-DAY VIP TRIAL PASS</span>
+                  <h4 id="pass-name" class="font-display font-extrabold text-xl text-white mt-2">Arjun Mehta</h4>
+                </div>
+                <!-- Inline SVG QR Code -->
+                <div class="bg-white p-2 rounded-xl shrink-0">
+                  <svg class="w-16 h-16 text-obsidian" viewBox="0 0 100 100" fill="currentColor" aria-label="VIP Pass QR Code">
+                    <rect x="5" y="5" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+                    <rect x="13" y="13" width="12" height="12"/>
+                    <rect x="67" y="5" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+                    <rect x="75" y="13" width="12" height="12"/>
+                    <rect x="5" y="67" width="28" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="6"/>
+                    <rect x="13" y="75" width="12" height="12"/>
+                    <rect x="42" y="10" width="8" height="8"/><rect x="52" y="20" width="8" height="8"/>
+                    <rect x="42" y="34" width="16" height="8"/><rect x="10" y="44" width="12" height="8"/>
+                    <rect x="28" y="44" width="8" height="14"/><rect x="44" y="48" width="10" height="10"/>
+                    <rect x="62" y="44" width="14" height="8"/><rect x="82" y="44" width="12" height="12"/>
+                    <rect x="44" y="66" width="8" height="12"/><rect x="58" y="66" width="14" height="8"/>
+                    <rect x="78" y="66" width="14" height="10"/><rect x="56" y="82" width="12" height="12"/>
+                    <rect x="76" y="84" width="16" height="10"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 text-xs">
+                <div>
+                  <span class="text-zinc-500 block">PASS ID</span>
+                  <span id="pass-id" class="font-mono font-bold text-volt">APX-84920</span>
+                </div>
+                <div>
+                  <span class="text-zinc-500 block">CLUB LOCATION</span>
+                  <span id="pass-club" class="font-bold text-white">Indiranagar Flagship</span>
+                </div>
+                <div>
+                  <span class="text-zinc-500 block">START DATE</span>
+                  <span id="pass-date" class="font-bold text-white">2026-12-27</span>
+                </div>
+                <div>
+                  <span class="text-zinc-500 block">TIME SLOT</span>
+                  <span id="pass-slot" class="font-bold text-cyber">Morning (6AM–10AM)</span>
+                </div>
+                <div class="col-span-2 pt-2 border-t border-white/5">
+                  <span class="text-zinc-500 block">ASSIGNED COACH</span>
+                  <span id="pass-coach" class="font-bold text-volt">Any Certified Coach</span>
+                </div>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+                <span class="text-[11px] text-zinc-400">Show this QR at the biometric desk.</span>
+                <button onclick="resetTrialForm()" class="text-xs font-bold text-volt hover:underline cursor-pointer">Book Another</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PROGRAMMATIC LOCAL SEO FOOTER
+       ========================================================= -->
+  <footer class="bg-obsidian border-t border-white/10 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        <!-- Brand Column -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-volt flex items-center justify-center text-obsidian">
+              <i data-lucide="zap" class="w-4 h-4 fill-obsidian stroke-obsidian"></i>
+            </div>
+            <span class="font-display font-extrabold text-xl text-white">APEX <span class="text-volt">FORGE</span></span>
+          </div>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            India's premier performance & recovery club network. Engineered for serious lifters, hybrid athletes, and everyday high-performers.
+          </p>
+          <div class="flex items-center gap-3 pt-1">
+            <a href="#" class="w-9 h-9 rounded-full bg-carbon border border-white/10 flex items-center justify-center text-zinc-400 hover:text-volt hover:border-volt transition-colors" aria-label="Instagram"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+            <a href="#" class="w-9 h-9 rounded-full bg-carbon border border-white/10 flex items-center justify-center text-zinc-400 hover:text-volt hover:border-volt transition-colors" aria-label="YouTube"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+            <a href="#" class="w-9 h-9 rounded-full bg-carbon border border-white/10 flex items-center justify-center text-zinc-400 hover:text-volt hover:border-volt transition-colors" aria-label="Twitter"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+          </div>
+        </div>
+
+        <!-- Programmatic Local SEO Hubs -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-widest text-white mb-4">Top Gym Locations</h4>
+          <ul class="space-y-2.5 text-xs text-zinc-400">
+            <li><a href="#clubs" onclick="handleCityChange('Bengaluru')" class="hover:text-volt transition-colors">Gym in Indiranagar, Bengaluru</a></li>
+            <li><a href="#clubs" onclick="handleCityChange('Bengaluru')" class="hover:text-volt transition-colors">Gym in HSR Layout, Bengaluru</a></li>
+            <li><a href="#clubs" onclick="handleCityChange('Mumbai')" class="hover:text-volt transition-colors">Gym in Bandra West, Mumbai</a></li>
+            <li><a href="#clubs" onclick="handleCityChange('Coimbatore')" class="hover:text-volt transition-colors">Gym in RS Puram, Coimbatore</a></li>
+            <li><a href="#clubs" onclick="handleCityChange('Chennai')" class="hover:text-volt transition-colors">Gym in Anna Nagar, Chennai</a></li>
+            <li><a href="#clubs" onclick="handleCityChange('Hyderabad')" class="hover:text-volt transition-colors">Gym in Jubilee Hills, Hyderabad</a></li>
+          </ul>
+        </div>
+
+        <!-- Workout & Nutrition Guides -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-widest text-white mb-4">Training & Utilities</h4>
+          <ul class="space-y-2.5 text-xs text-zinc-400">
+            <li><a href="#calculator" class="hover:text-volt transition-colors">TDEE & Macro Calculator</a></li>
+            <li><a href="#calculator" class="hover:text-volt transition-colors">BMI & Body Recomp Guide</a></li>
+            <li><a href="#classes" class="hover:text-volt transition-colors">Olympic Lifting Clinics</a></li>
+            <li><a href="#classes" class="hover:text-volt transition-colors">Cold Plunge & Infrared Sauna</a></li>
+            <li><a href="#plans" class="hover:text-volt transition-colors">Corporate Wellness Plans</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact & Support -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-widest text-white mb-4">Member Concierge</h4>
+          <ul class="space-y-2.5 text-xs text-zinc-400">
+            <li class="flex items-center gap-2"><i data-lucide="phone" class="w-3.5 h-3.5 text-volt"></i> 1800-202-APEX (2739)</li>
+            <li class="flex items-center gap-2"><i data-lucide="mail" class="w-3.5 h-3.5 text-volt"></i> concierge@apexforge.in</li>
+            <li class="flex items-center gap-2"><i data-lucide="clock" class="w-3.5 h-3.5 text-volt"></i> Clubs Open 24/7 (Biometric)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <p>© 2026 APEX FORGE Fitness Pvt. Ltd. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="#" class="hover:text-zinc-300">Privacy Policy</a>
+          <a href="#" class="hover:text-zinc-300">Terms of Membership</a>
+          <a href="#" class="hover:text-zinc-300">DPDP Compliance</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       INTERACTIVE CHECKOUT PREVIEW MODAL
+       ========================================================= -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-md">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-6 sm:p-8 border border-volt/30 shadow-2xl relative">
+      <button onclick="closeCheckoutModal()" class="absolute top-5 right-5 p-2 rounded-full bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white cursor-pointer" aria-label="Close Modal">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Checkout Form View -->
+      <div id="checkout-form-view">
+        <span class="text-xs font-bold uppercase tracking-widest text-volt">Instant Activation</span>
+        <h3 class="font-display font-extrabold text-2xl text-white uppercase mt-1">Checkout Preview</h3>
+
+        <div class="mt-5 p-4 rounded-2xl bg-obsidian/90 border border-white/10 space-y-2 text-sm">
+          <div class="flex justify-between">
+            <span class="text-zinc-400">Selected Tier</span>
+            <span id="modal-plan-name" class="font-bold text-white">ELITE (Annual)</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-zinc-400">Home City</span>
+            <span id="modal-city-name" class="font-semibold text-zinc-200">Bengaluru</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-zinc-400">Subtotal</span>
+            <span id="modal-subtotal" class="font-mono text-zinc-200">₹26,988</span>
+          </div>
+          <div id="modal-discount-row" class="hidden flex justify-between text-volt">
+            <span>Promo (APEX2500)</span>
+            <span class="font-mono font-bold">- ₹2,500</span>
+          </div>
+          <div class="pt-2 border-t border-white/10 flex justify-between text-base font-extrabold">
+            <span class="text-white">Total Payable</span>
+            <span id="modal-total" class="font-mono text-volt">₹26,988</span>
+          </div>
+        </div>
+
+        <!-- Promo Code Input -->
+        <div class="mt-4">
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Promo Code</label>
+          <div class="flex gap-2">
+            <input id="promo-input" type="text" placeholder="Try APEX2500" class="flex-1 bg-obsidian border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white uppercase font-mono focus:outline-none focus:border-volt" />
+            <button type="button" onclick="applyPromoCode()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-volt hover:text-obsidian text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer">Apply</button>
+          </div>
+          <p id="promo-feedback" class="text-xs mt-1.5 hidden"></p>
+        </div>
+
+        <!-- Payment Method Toggle -->
+        <div class="mt-5">
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Payment Method</label>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" id="pay-upi" onclick="selectPaymentMethod('UPI Autopay')" class="py-2.5 px-3 rounded-xl border border-volt bg-volt/15 text-volt text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+              <i data-lucide="smartphone" class="w-4 h-4"></i> UPI Autopay
+            </button>
+            <button type="button" id="pay-card" onclick="selectPaymentMethod('Credit / Debit Card')" class="py-2.5 px-3 rounded-xl border border-white/10 bg-obsidian text-zinc-300 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+              <i data-lucide="credit-card" class="w-4 h-4"></i> Card
+            </button>
+          </div>
+        </div>
+
+        <button onclick="confirmCheckout()" class="mt-6 w-full py-3.5 rounded-xl bg-volt text-obsidian font-extrabold text-sm uppercase tracking-wider hover:bg-[#e5ff55] shadow-volt-glow transition-all cursor-pointer">
+          Activate Membership Now
+        </button>
+      </div>
+
+      <!-- Instant Confirmation State -->
+      <div id="checkout-success-view" class="hidden text-center py-6 space-y-4">
+        <div class="w-16 h-16 rounded-full bg-volt/20 border border-volt text-volt flex items-center justify-center mx-auto">
+          <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+        </div>
+        <h3 class="font-display font-extrabold text-2xl text-white uppercase">Welcome to Apex Forge!</h3>
+        <p class="text-sm text-zinc-300">
+          Your <span id="success-plan-label" class="text-volt font-bold">ELITE</span> membership is active via <span id="success-pay-method" class="text-white font-semibold">UPI Autopay</span>. Your biometric pass has been dispatched to your WhatsApp.
+        </p>
+        <button onclick="closeCheckoutModal()" class="mt-2 px-6 py-3 rounded-full bg-white text-obsidian font-extrabold text-xs uppercase tracking-wider hover:bg-volt transition-colors cursor-pointer">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       INTERACTIVE TRAINER DOSSIER MODAL
+       ========================================================= -->
+  <div id="trainer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/85 backdrop-blur-md">
+    <div id="trainer-modal-card" class="glass-panel rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto border border-white/15 shadow-2xl relative">
+      <button onclick="closeTrainerModal()" class="sticky top-4 float-right mr-4 mt-4 z-20 p-2 rounded-full bg-obsidian/80 border border-white/15 hover:border-volt text-zinc-300 hover:text-volt transition-colors cursor-pointer" aria-label="Close Trainer Dossier">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="trainer-modal-content" class="p-6 sm:p-8">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- =========================================================
+       APPLICATION LOGIC (JAVASCRIPT)
+       ========================================================= -->
+  <script>
+    // =========================================================
+    // 1. STATE & DATA MODELS
+    // =========================================================
+    const cityData = {
+      Bengaluru: {
+        priceMultiplier: 1.0,
+        clubs: [
+          { id: 'blr-1', name: 'Indiranagar 100ft Flagship', area: 'Indiranagar', distance: '1.8 km away', hours: 'Open 24/7', crowd: 28, amenities: ['Olympic Lifting', 'Cold Plunge', 'Infrared Sauna', 'Turf Zone'] },
+          { id: 'blr-2', name: 'HSR Layout Sector 2 Arena', area: 'HSR Layout', distance: '3.4 km away', hours: 'Open 24/7', crowd: 74, amenities: ['Olympic Lifting', 'Turf Zone', 'HIIT Studio'] },
+          { id: 'blr-3', name: 'Koramangala 4th Block Lab', area: 'Koramangala', distance: '4.1 km away', hours: '5:00 AM – 11:30 PM', crowd: 46, amenities: ['Cold Plunge', 'Infrared Sauna', 'Recovery Lounge'] }
+        ]
+      },
+      Mumbai: {
+        priceMultiplier: 1.15,
+        clubs: [
+          { id: 'mum-1', name: 'Bandra West Pali Hill', area: 'Bandra West', distance: '1.2 km away', hours: 'Open 24/7', crowd: 68, amenities: ['Olympic Lifting', 'Cold Plunge', 'Infrared Sauna', 'Turf Zone'] },
+          { id: 'mum-2', name: 'Lower Parel High Street', area: 'Lower Parel', distance: '3.9 km away', hours: 'Open 24/7', crowd: 31, amenities: ['Olympic Lifting', 'Turf Zone', 'Cryo Suite'] },
+          { id: 'mum-3', name: 'Powai Lakefront Forge', area: 'Powai', distance: '5.5 km away', hours: '5:00 AM – 11:00 PM', crowd: 24, amenities: ['Infrared Sauna', 'HIIT Studio', 'Turf Zone'] }
+        ]
+      },
+      Coimbatore: {
+        priceMultiplier: 0.85,
+        clubs: [
+          { id: 'cbe-1', name: 'RS Puram Flagship', area: 'RS Puram', distance: '1.5 km away', hours: 'Open 24/7', crowd: 22, amenities: ['Olympic Lifting', 'Cold Plunge', 'Turf Zone'] },
+          { id: 'cbe-2', name: 'Race Course Performance', area: 'Race Course', distance: '2.7 km away', hours: '5:00 AM – 11:00 PM', crowd: 52, amenities: ['Infrared Sauna', 'Olympic Lifting', 'Recovery Lounge'] },
+          { id: 'cbe-3', name: 'Peelamedu Avinashi Hub', area: 'Peelamedu', distance: '4.8 km away', hours: 'Open 24/7', crowd: 71, amenities: ['Turf Zone', 'HIIT Studio', 'Cold Plunge'] }
+        ]
+      },
+      Chennai: {
+        priceMultiplier: 0.95,
+        clubs: [
+          { id: 'chn-1', name: 'Anna Nagar Tower Forge', area: 'Anna Nagar', distance: '2.1 km away', hours: 'Open 24/7', crowd: 35, amenities: ['Olympic Lifting', 'Infrared Sauna', 'Turf Zone'] },
+          { id: 'chn-2', name: 'Alwarpet Boat Club', area: 'Alwarpet', distance: '3.3 km away', hours: 'Open 24/7', crowd: 78, amenities: ['Cold Plunge', 'Infrared Sauna', 'Olympic Lifting'] },
+          { id: 'chn-3', name: 'OMR Perungudi Tech Hub', area: 'OMR', distance: '5.0 km away', hours: '5:00 AM – 11:30 PM', crowd: 29, amenities: ['Turf Zone', 'HIIT Studio', 'Recovery Lounge'] }
+        ]
+      },
+      Hyderabad: {
+        priceMultiplier: 0.95,
+        clubs: [
+          { id: 'hyd-1', name: 'Jubilee Hills Road 36', area: 'Jubilee Hills', distance: '1.9 km away', hours: 'Open 24/7', crowd: 33, amenities: ['Olympic Lifting', 'Cold Plunge', 'Infrared Sauna', 'Turf Zone'] },
+          { id: 'hyd-2', name: 'Gachibowli Financial Dist', area: 'Gachibowli', distance: '3.6 km away', hours: 'Open 24/7', crowd: 76, amenities: ['Turf Zone', 'Olympic Lifting', 'HIIT Studio'] },
+          { id: 'hyd-3', name: 'Banjara Hills Sanctuary', area: 'Banjara Hills', distance: '4.2 km away', hours: '5:00 AM – 11:00 PM', crowd: 41, amenities: ['Cold Plunge', 'Infrared Sauna', 'Mobility Lab'] }
+        ]
+      }
+    };
+
+    const trainingClasses = [
+      { id: 'cls-1', title: 'Barbell Forge: Power', category: 'Strength', trainer: 'Vikram Rathore', trainerId: 'tr-1', duration: '60 min', intensity: 5, calories: '540 kcal', spots: 4, reserved: false },
+      { id: 'cls-2', title: 'Metcon Inferno 45', category: 'HIIT & Sweat', trainer: 'Ananya Menon', trainerId: 'tr-2', duration: '45 min', intensity: 5, calories: '680 kcal', spots: 3, reserved: false },
+      { id: 'cls-3', title: 'Contrast & Mobility Lab', category: 'Recovery & Mobility', trainer: 'Dr. Rohan Deshmukh', trainerId: 'tr-3', duration: '50 min', intensity: 2, calories: '210 kcal', spots: 6, reserved: false },
+      { id: 'cls-4', title: 'Olympic Lifting Clinic', category: 'Strength', trainer: 'Maya Krishnan', trainerId: 'tr-4', duration: '55 min', intensity: 4, calories: '490 kcal', spots: 5, reserved: false },
+      { id: 'cls-5', title: 'Combat Turf & Calisthenics', category: 'HIIT & Sweat', trainer: 'Kabir Singhania', trainerId: 'tr-5', duration: '45 min', intensity: 5, calories: '720 kcal', spots: 2, reserved: false },
+      { id: 'cls-6', title: '1-on-1 Recomp & Macro Lab', category: 'Personal Training', trainer: 'Tara Nair', trainerId: 'tr-6', duration: '60 min', intensity: 4, calories: '450 kcal', spots: 2, reserved: false }
+    ];
+
+    const eliteTrainers = [
+      {
+        id: 'tr-1',
+        name: 'Vikram Rathore',
+        initials: 'VR',
+        title: 'Head of Strength & Biomechanics',
+        specialty: 'Strength & Power',
+        accent: 'volt',
+        hub: 'Bengaluru Flagship',
+        experience: '12+ Yrs',
+        clients: '1,400+',
+        rating: '4.9',
+        image: 'https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=800&q=80',
+        shortBio: 'Architect of raw strength and injury-proof barbell mechanics. Transforms lifters from novice to competitive podium totals.',
+        fullBio: 'With over 12 years on the national platform and in biomechanics labs, Vikram blends velocity-based training with precision structural balance. He has guided 14 state-level powerlifters to medal finishes and built the core strength curriculum across all APEX FORGE clubs.',
+        philosophy: 'Strength is a skill before it is a number. Master the leverages, respect the recovery, and the PRs become inevitable.',
+        topAchievements: ['2x National Powerlifting Gold', 'NSCA-CSCS Certified', '14 State Athletes Coached'],
+        skills: ['Powerlifting', 'Biomechanics', 'Barbell Velocity', 'Hypertrophy'],
+        timeline: [
+          { year: '2025', event: 'Named Head of Strength & Biomechanics across APEX FORGE India' },
+          { year: '2022', event: 'Coached 14 State-Level Powerlifting Medalists in a single season' },
+          { year: '2019', event: '2x National Raw Powerlifting Gold Medalist (93kg Class)' },
+          { year: '2016', event: 'Earned NSCA Certified Strength & Conditioning Specialist (CSCS)' }
+        ],
+        certifications: ['NSCA-CSCS', 'IPF Level 2 Coach', 'K11 Master Biomechanics', 'B.Sc. Sports Science'],
+        meters: { Strength: 98, Conditioning: 78, Mobility: 82, Nutrition: 80, 'Injury Prevention': 94 },
+        schedule: ['Mon / Wed / Fri — Barbell Forge: Power (7:00 AM)', 'Tue / Thu — 1-on-1 Strength Audits (5:00 PM – 8:00 PM)']
+      },
+      {
+        id: 'tr-2',
+        name: 'Ananya Menon',
+        initials: 'AM',
+        title: 'Director of HIIT & Metabolic Conditioning',
+        specialty: 'HIIT & Conditioning',
+        accent: 'coral',
+        hub: 'Mumbai Bandra West',
+        experience: '9+ Yrs',
+        clients: '2,100+',
+        rating: '5.0',
+        image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80',
+        shortBio: 'Relentless engine builder. Merges sprint mechanics, anaerobic threshold intervals, and endurance science for peak conditioning.',
+        fullBio: 'A former collegiate 400m track sprinter and 3x IRONMAN 70.3 finisher, Ananya engineers high-output metabolic conditioning protocols that torch body fat while preserving lean athletic muscle.',
+        philosophy: 'Your lungs will negotiate before your muscles ever fail. We train the threshold where discipline overrides comfort.',
+        topAchievements: ['3x IRONMAN 70.3 Finisher', 'CrossFit Level 3', 'Former Track Sprinter'],
+        skills: ['VO2 Max', 'Metcon', 'Sprint Mechanics', 'Hybrid Endurance'],
+        timeline: [
+          { year: '2025', event: 'Completed 3rd IRONMAN 70.3 Goa with sub-5:10 athletic finish' },
+          { year: '2023', event: 'Attained CrossFit Level 3 Certified Trainer (CF-L3) credential' },
+          { year: '2020', event: 'Launched India’s first heart-rate telemetry HIIT studio format' },
+          { year: '2017', event: 'ACE Certified Personal Trainer & Collegiate 400m Gold Medalist' }
+        ],
+        certifications: ['CrossFit Level 3', 'ACE CPT', 'Heart-Rate Telemetry Specialist', 'CPR / AED Pro'],
+        meters: { Strength: 82, Conditioning: 99, Mobility: 85, Nutrition: 84, 'Injury Prevention': 86 },
+        schedule: ['Daily — Metcon Inferno 45 (6:30 AM & 6:30 PM)', 'Sat — Hybrid Engine & Turf Sprints (8:00 AM)']
+      },
+      {
+        id: 'tr-3',
+        name: 'Dr. Rohan Deshmukh',
+        initials: 'RD',
+        title: 'Sports Rehab & Mobility Lead',
+        specialty: 'Mobility & Rehab',
+        accent: 'cyber',
+        hub: 'Bengaluru & Hyderabad',
+        experience: '11+ Yrs',
+        clients: '1,850+',
+        rating: '4.9',
+        image: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=800&q=80',
+        shortBio: 'Clinical sports physiotherapist specializing in joint longevity, post-injury return-to-load, and contrast recovery protocols.',
+        fullBio: 'Formerly a conditioning and rehab consultant for Pro Kabaddi and IPL franchises, Dr. Rohan bridges the gap between clinical physiotherapy and heavy athletic performance.',
+        philosophy: 'Mobility without end-range strength is just flexibility waiting for an injury. Build bulletproof joints first.',
+        topAchievements: ['MPT Sports Physiotherapy', 'IPL & Pro Kabaddi Consultant', 'FMS Level 2'],
+        skills: ['ACL/Shoulder Rehab', 'FMS Screening', 'Contrast Therapy', 'Joint Longevity'],
+        timeline: [
+          { year: '2024', event: 'Designed APEX FORGE Contrast Therapy & Infrared Recovery Suites' },
+          { year: '2021', event: 'Lead Rehab & Conditioning Consultant for Pro Kabaddi League' },
+          { year: '2018', event: 'Assistant Sports Physio Consultant during IPL Pre-Season Camp' },
+          { year: '2015', event: 'Completed Master of Physiotherapy (MPT) in Sports Sciences' }
+        ],
+        certifications: ['MPT Sports Physiotherapy', 'FMS Level 2', 'Dry Needling & K-Tape', 'FRC Mobility Specialist'],
+        meters: { Strength: 76, Conditioning: 74, Mobility: 99, Nutrition: 75, 'Injury Prevention': 99 },
+        schedule: ['Tue / Thu / Sat — Contrast & Mobility Lab (8:00 AM)', 'Mon–Fri — 1-on-1 FMS Biomechanical Audits']
+      },
+      {
+        id: 'tr-4',
+        name: 'Maya Krishnan',
+        initials: 'MK',
+        title: 'Olympic Lifting & Athletic Performance',
+        specialty: 'Strength & Power',
+        accent: 'volt',
+        hub: 'Chennai & Coimbatore',
+        experience: '8+ Yrs',
+        clients: '980+',
+        rating: '4.9',
+        image: 'https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=800&q=80',
+        shortBio: 'Explosive power specialist teaching precision snatch, clean & jerk, and vertical plyometrics for athletes of all levels.',
+        fullBio: 'A South Zone Weightlifting Champion and USAW Level 2 coach, Maya demystifies Olympic lifts into safe, progressive drills that unlock explosive hip power and total-body coordination.',
+        philosophy: 'Speed meets precision. When you learn to move a barbell explosively, every other movement feels effortless.',
+        topAchievements: ['South Zone Weightlifting Champ', 'USAW Level 2 Coach', 'K11 Master Trainer'],
+        skills: ['Snatch & Clean', 'Plyometrics', 'Explosive Power', 'Athletic Speed'],
+        timeline: [
+          { year: '2025', event: 'Head of Olympic Lifting Clinics across South India Hubs' },
+          { year: '2022', event: 'Awarded USA Weightlifting (USAW) Level 2 National Coach' },
+          { year: '2020', event: 'South Zone Senior Weightlifting Champion (64kg Category)' },
+          { year: '2018', event: 'Graduated Top of Class — K11 Master Personal Trainer' }
+        ],
+        certifications: ['USAW Level 2', 'K11 Master Trainer', 'EXOS Performance Specialist', 'First Aid Certified'],
+        meters: { Strength: 95, Conditioning: 86, Mobility: 92, Nutrition: 79, 'Injury Prevention': 90 },
+        schedule: ['Mon / Wed / Fri — Olympic Lifting Clinic (6:00 PM)', 'Sat — Explosive Plyometrics & Turf Power (9:30 AM)']
+      },
+      {
+        id: 'tr-5',
+        name: 'Kabir Singhania',
+        initials: 'KS',
+        title: 'Combat Conditioning & Calisthenics',
+        specialty: 'Combat & Athletic',
+        accent: 'coral',
+        hub: 'Mumbai & Bengaluru',
+        experience: '10+ Yrs',
+        clients: '1,320+',
+        rating: '4.8',
+        image: 'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=80',
+        shortBio: 'Pro MMA strength coach and BJJ black belt fusing rotational power, grip resilience, and strict bodyweight mastery.',
+        fullBio: 'Kabir has prepared professional MMA fighters for international bouts and brings fight-camp grit into structured, joint-friendly calisthenics and combat conditioning sessions.',
+        philosophy: 'Relative strength is the ultimate armor. Control your own bodyweight before you chase external load.',
+        topAchievements: ['Black Belt in BJJ', 'Pro MMA Strength Coach', 'Functional Movement Pro'],
+        skills: ['Combat Conditioning', 'Calisthenics', 'Rotational Core', 'Grip & Stamina'],
+        timeline: [
+          { year: '2024', event: 'Coached 3 Pro MMA Athletes to Main-Card Victories' },
+          { year: '2022', event: 'Awarded Brazilian Jiu-Jitsu (BJJ) Black Belt' },
+          { year: '2019', event: 'Certified Functional Movement & Kettlebell Combat Specialist' },
+          { year: '2016', event: 'Founded Apex Street-Strength & Calisthenics Collective' }
+        ],
+        certifications: ['BJJ Black Belt', 'Pro MMA S&C Coach', 'StrongFirst Kettlebell SFG1', 'Functional Movement Pro'],
+        meters: { Strength: 90, Conditioning: 95, Mobility: 88, Nutrition: 78, 'Injury Prevention': 87 },
+        schedule: ['Tue / Thu — Combat Turf & Calisthenics (7:00 PM)', 'Sun — Open Mat Core & Bodyweight Mastery (10:00 AM)']
+      },
+      {
+        id: 'tr-6',
+        name: 'Tara Nair',
+        initials: 'TN',
+        title: 'Hypertrophy & Clinical Nutrition Architect',
+        specialty: 'Nutrition & Physique',
+        accent: 'cyber',
+        hub: 'All Hubs (Hybrid & In-Club)',
+        experience: '7+ Yrs',
+        clients: '850+',
+        rating: '5.0',
+        image: 'https://images.unsplash.com/photo-1548690312-e3b507d8c110?auto=format&fit=crop&w=800&q=80',
+        shortBio: 'Evidence-based physique architect with 850+ verified body recomposition transformations using sustainable Indian macro protocols.',
+        fullBio: 'Combining Precision Nutrition Level 2 clinical coaching with NASM Performance Enhancement, Tara builds realistic Indian-diet macro blueprints paired with high-stimulus hypertrophy programming.',
+        philosophy: 'Crash diets steal muscle and energy. Precision macros paired with progressive overload build physiques that last.',
+        topAchievements: ['850+ Verified Transformations', 'Precision Nutrition L2', 'NASM-PES Certified'],
+        skills: ['Body Recomposition', 'Indian Macro Diets', 'Hypertrophy', 'InBody Analytics'],
+        timeline: [
+          { year: '2026', event: 'Surpassed 850+ Verified InBody Recomposition Transformations' },
+          { year: '2023', event: 'Earned Precision Nutrition Level 2 Master Health Coach' },
+          { year: '2021', event: 'Certified NASM Performance Enhancement Specialist (PES)' },
+          { year: '2019', event: 'Published Evidence-Based South Asian Macro Guide' }
+        ],
+        certifications: ['Precision Nutrition L2', 'NASM-PES', 'ISSN Sports Nutritionist', 'InBody Certified Analyst'],
+        meters: { Strength: 86, Conditioning: 80, Mobility: 82, Nutrition: 99, 'Injury Prevention': 88 },
+        schedule: ['Mon–Fri — 1-on-1 Recomp & Macro Lab (By Appointment)', 'Sat — InBody Scan & Nutrition Clinic (11:00 AM)']
+      }
+    ];
+
+    const basePlans = [
+      {
+        id: 'CORE',
+        name: 'CORE',
+        tagline: 'Essential high-performance floor access.',
+        monthlyBase: 2499,
+        popular: false,
+        features: [
+          'Single Club 24/7 Biometric Access',
+          'Olympic Lifting & Free Weights',
+          'Cardio Deck & Turf Zone',
+          'Luxury Lockers & Rain Showers'
+        ]
+      },
+      {
+        id: 'ELITE',
+        name: 'ELITE',
+        tagline: 'All-access training + contrast recovery.',
+        monthlyBase: 3499,
+        popular: true,
+        features: [
+          'All-Club Access Across India',
+          'Unlimited Signature Group Classes',
+          'Infrared Sauna & Cold Plunge Suite',
+          '4 Free Guest Passes / Month',
+          'Live App Crowd Meter & Telemetry'
+        ]
+      },
+      {
+        id: 'PRO',
+        name: 'PRO ATHLETE',
+        tagline: 'Dedicated coaching & body composition lab.',
+        monthlyBase: 6999,
+        popular: false,
+        features: [
+          'Everything in ELITE Membership',
+          '8 Personal Training Sessions / Month',
+          'Bi-Weekly InBody Composition Scans',
+          'Custom Macro & Nutrition Blueprint',
+          'Priority Class & Recovery Booking'
+        ]
+      }
+    ];
+
+    const faqs = [
+      {
+        q: 'Can I pause my membership if I travel?',
+        a: 'Yes. Annual and quarterly members can pause their membership for up to 45 days per year directly from the Apex Forge app with zero freeze fees.'
+      },
+      {
+        q: 'What is included in the 3-Day Free Trial Pass?',
+        a: 'Your 3-Day VIP Trial grants full access to the lifting floor, turf zone, 1 signature group class, and a complimentary 15-minute InBody composition scan.'
+      },
+      {
+        q: 'How does UPI Autopay billing work?',
+        a: 'We support seamless RBI-compliant UPI Autopay (GPay, PhonePe, Paytm) as well as major credit/debit cards. You can cancel or switch tiers anytime with 1 click.'
+      },
+      {
+        q: 'I am a beginner. Will coaches help me with form?',
+        a: 'Absolutely. Every new member receives a complimentary 45-minute onboarding session covering machine setup, foundational movement patterns, and a starter program.'
+      }
+    ];
+
+    let activeCity = 'Bengaluru';
+    let billingCycle = 'annual'; // 'monthly' | 'annual'
+    let activeClassFilter = 'All';
+    let activeTrainerFilter = 'All';
+    let nearestClubId = null;
+    let calcGender = 'male';
+    let calcGoal = 'Recomp';
+    let selectedTimeSlot = 'Morning (6AM–10AM)';
+    let checkoutState = { planName: '', rawTotal: 0, discount: 0, paymentMethod: 'UPI Autopay' };
+
+    // =========================================================
+    // 2. INITIALIZATION & COUNTDOWN TIMER
+    // =========================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      startCountdown();
+      renderClubs();
+      renderClasses();
+      renderTrainers();
+      renderPricing();
+      renderFAQs();
+      syncTrialClubDropdown();
+      populateTrialCoachDropdown();
+      calculateTelemetry();
+      setDefaultTrialDate();
+      lucide.createIcons();
+    });
+
+    function startCountdown() {
+      let secondsLeft = 4 * 3600 + 59 * 60 + 42;
+      const el = document.getElementById('countdown-timer');
+      setInterval(() => {
+        if (secondsLeft <= 0) secondsLeft = 5 * 3600;
+        secondsLeft--;
+        const h = String(Math.floor(secondsLeft / 3600)).padStart(2, '0');
+        const m = String(Math.floor((secondsLeft % 3600) / 60)).padStart(2, '0');
+        const s = String(secondsLeft % 60).padStart(2, '0');
+        if (el) el.textContent = `${h}:${m}:${s}`;
+      }, 1000);
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // =========================================================
+    // 3. CITY SELECTOR & HYPER-LOCAL CLUB FINDER
+    // =========================================================
+    function handleCityChange(city) {
+      activeCity = city;
+      nearestClubId = null;
+
+      // Sync both desktop & mobile dropdowns
+      const desktopSel = document.getElementById('city-selector');
+      const mobileSel = document.getElementById('mobile-city-selector');
+      if (desktopSel) desktopSel.value = city;
+      if (mobileSel) mobileSel.value = city;
+
+      document.getElementById('hero-city-badge').textContent = city;
+      document.getElementById('clubs-city-title').textContent = city;
+      document.getElementById('pricing-city-label').textContent = city;
+
+      renderClubs();
+      renderPricing();
+      syncTrialClubDropdown();
+      showToast(`Switched to ${city} clubs & regional pricing`, 'cyber');
+    }
+
+    function detectNearestClub() {
+      const btn = document.getElementById('detect-btn');
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Locating...</span>`;
+      lucide.createIcons();
+
+      setTimeout(() => {
+        const clubs = cityData[activeCity].clubs;
+        nearestClubId = clubs[0].id;
+        renderClubs();
+        btn.innerHTML = `<i data-lucide="check" class="w-4 h-4"></i><span>Nearest: ${clubs[0].area}</span>`;
+        lucide.createIcons();
+        showToast(`Nearest club detected: ${clubs[0].name} (${clubs[0].distance})`, 'volt');
+      }, 750);
+    }
+
+    function renderClubs() {
+      const grid = document.getElementById('clubs-grid');
+      const clubs = cityData[activeCity].clubs;
+
+      grid.innerHTML = clubs.map(club => {
+        const isNearest = club.id === nearestClubId;
+        const isBusy = club.crowd >= 65;
+        const meterColor = isBusy ? 'bg-coral' : (club.crowd <= 35 ? 'bg-cyber' : 'bg-volt');
+        const badgeStyle = isBusy
+          ? 'bg-coral/15 text-coral border-coral/30'
+          : (club.crowd <= 35 ? 'bg-cyber/15 text-cyber border-cyber/30' : 'bg-volt/15 text-volt border-volt/30');
+        const statusText = isBusy ? `${club.crowd}% Full — Active` : (club.crowd <= 35 ? `${club.crowd}% Full — Quiet Now` : `${club.crowd}% Full — Moderate`);
+
+        return `
+          <div class="glass-panel rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 ${isNearest ? 'border-volt shadow-volt-glow ring-1 ring-volt/40' : 'hover:border-white/20'}">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <div>
+                  ${isNearest ? `<span class="inline-block text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-volt text-obsidian mb-2">Nearest to You</span>` : ''}
+                  <h3 class="font-display font-extrabold text-xl text-white">${club.name}</h3>
+                  <p class="text-xs text-zinc-400 mt-0.5 flex items-center gap-1.5">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-volt"></i> ${club.area} • <span class="text-zinc-300 font-semibold">${club.distance}</span>
+                  </p>
+                </div>
+                <span class="text-[11px] font-mono text-zinc-400 bg-obsidian px-2.5 py-1 rounded-lg border border-white/10 shrink-0">${club.hours}</span>
+              </div>
+
+              <!-- Live Crowd Meter -->
+              <div class="mt-4 p-3.5 rounded-2xl bg-obsidian/80 border border-white/5">
+                <div class="flex items-center justify-between text-xs mb-2">
+                  <span class="text-zinc-400 font-semibold flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full ${meterColor} animate-pulse"></span> Live Crowd Meter
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${badgeStyle}">${statusText}</span>
+                </div>
+                <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+                  <div class="h-full ${meterColor} rounded-full transition-all duration-700" style="width: ${club.crowd}%"></div>
+                </div>
+              </div>
+
+              <!-- Amenity Pills -->
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                ${club.amenities.map(a => `<span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300">${a}</span>`).join('')}
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-6 pt-4 border-t border-white/10 flex gap-2.5">
+              <button onclick="bookVisitAtClub('${club.name}')" class="flex-1 py-2.5 px-3 rounded-xl bg-volt text-obsidian font-extrabold text-xs uppercase tracking-wider hover:bg-[#e5ff55] transition-colors cursor-pointer">
+                Book Visit Here
+              </button>
+              <a href="#plans" class="py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center">
+                View Plans
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function bookVisitAtClub(clubName) {
+      const sel = document.getElementById('trial-club');
+      if (sel) sel.value = clubName;
+      document.getElementById('trial-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast(`Selected ${clubName} for your 3-Day Free Trial`, 'volt');
+    }
+
+    // =========================================================
+    // 4. INTERACTIVE TRAINING PROGRAMS & LIVE CLASS BOOKING
+    // =========================================================
+    function filterClasses(category) {
+      activeClassFilter = category;
+      document.querySelectorAll('.class-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.className = 'class-filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-volt text-obsidian transition-all cursor-pointer';
+        } else {
+          btn.className = 'class-filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-carbon border border-white/10 text-zinc-300 hover:border-volt/50 transition-all cursor-pointer';
+        }
+      });
+      renderClasses();
+    }
+
+    function renderClasses() {
+      const grid = document.getElementById('classes-grid');
+      const filtered = activeClassFilter === 'All'
+        ? trainingClasses
+        : trainingClasses.filter(c => c.category === activeClassFilter);
+
+      grid.innerHTML = filtered.map(cls => {
+        const tagColor = cls.category === 'HIIT & Sweat'
+          ? 'text-coral bg-coral/15 border-coral/30'
+          : (cls.category === 'Recovery & Mobility' ? 'text-cyber bg-cyber/15 border-cyber/30' : 'text-volt bg-volt/15 border-volt/30');
+
+        const intensityDots = Array.from({ length: 5 }, (_, i) =>
+          `<span class="w-1.5 h-3.5 rounded-sm ${i < cls.intensity ? 'bg-coral' : 'bg-white/10'}"></span>`
+        ).join('');
+
+        return `
+          <div class="glass-panel rounded-3xl p-6 flex flex-col justify-between hover:border-white/20 transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border ${tagColor}">${cls.category}</span>
+                <span class="text-xs font-mono font-bold ${cls.spots <= 2 ? 'text-coral' : 'text-volt'}">
+                  ${cls.spots > 0 ? `${cls.spots} spots left` : 'Class Full'}
+                </span>
+              </div>
+
+              <h3 class="font-display font-extrabold text-xl text-white">${cls.title}</h3>
+              <p class="text-xs text-zinc-400 mt-1">
+                Led by <button type="button" onclick="openTrainerModal('${cls.trainerId}')" class="text-volt hover:underline font-semibold cursor-pointer">${cls.trainer}</button>
+              </p>
+
+              <div class="mt-5 grid grid-cols-3 gap-2 p-3 rounded-2xl bg-obsidian/80 border border-white/5 text-center">
+                <div>
+                  <span class="text-[10px] text-zinc-500 uppercase block">Duration</span>
+                  <span class="text-xs font-bold text-white">${cls.duration}</span>
+                </div>
+                <div>
+                  <span class="text-[10px] text-zinc-500 uppercase block">Burn</span>
+                  <span class="text-xs font-bold text-white">${cls.calories}</span>
+                </div>
+                <div>
+                  <span class="text-[10px] text-zinc-500 uppercase block mb-1">Intensity</span>
+                  <div class="flex items-center justify-center gap-0.5">${intensityDots}</div>
+                </div>
+              </div>
+            </div>
+
+            <button
+              onclick="reserveClass('${cls.id}')"
+              ${cls.reserved || cls.spots === 0 ? 'disabled' : ''}
+              class="mt-6 w-full py-3 rounded-xl font-extrabold text-xs uppercase tracking-wider transition-all cursor-pointer ${
+                cls.reserved
+                  ? 'bg-cyber/20 text-cyber border border-cyber/40 cursor-default'
+                  : (cls.spots === 0 ? 'bg-white/5 text-zinc-500 cursor-not-allowed' : 'bg-white text-obsidian hover:bg-volt')
+              }">
+              ${cls.reserved ? '✓ Spot Reserved' : (cls.spots === 0 ? 'Waitlist Full' : 'Reserve Spot')}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function reserveClass(id) {
+      const cls = trainingClasses.find(c => c.id === id);
+      if (!cls || cls.reserved || cls.spots <= 0) return;
+      cls.spots--;
+      cls.reserved = true;
+      renderClasses();
+      showToast(`Reserved "${cls.title}" with ${cls.trainer}!`, 'volt');
+    }
+
+    // =========================================================
+    // 4B. ELITE TRAINERS ROSTER & DOSSIER MODAL
+    // =========================================================
+    function getAccentClasses(accent) {
+      if (accent === 'coral') {
+        return {
+          text: 'text-coral',
+          bg: 'bg-coral',
+          bgSoft: 'bg-coral/15',
+          border: 'border-coral/40',
+          hoverBorder: 'hover:border-coral/70',
+          glow: 'shadow-coral-glow'
+        };
+      }
+      if (accent === 'cyber') {
+        return {
+          text: 'text-cyber',
+          bg: 'bg-cyber',
+          bgSoft: 'bg-cyber/15',
+          border: 'border-cyber/40',
+          hoverBorder: 'hover:border-cyber/70',
+          glow: 'shadow-cyber-glow'
+        };
+      }
+      return {
+        text: 'text-volt',
+        bg: 'bg-volt',
+        bgSoft: 'bg-volt/15',
+        border: 'border-volt/40',
+        hoverBorder: 'hover:border-volt/70',
+        glow: 'shadow-volt-glow'
+      };
+    }
+
+    function filterTrainers(specialty) {
+      activeTrainerFilter = specialty;
+      document.querySelectorAll('.trainer-filter-btn').forEach(btn => {
+        if (btn.dataset.tfilter === specialty) {
+          btn.className = 'trainer-filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-volt text-obsidian transition-all cursor-pointer';
+        } else {
+          btn.className = 'trainer-filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-carbon border border-white/10 text-zinc-300 hover:border-volt/50 transition-all cursor-pointer';
+        }
+      });
+      renderTrainers();
+    }
+
+    function renderTrainers() {
+      const grid = document.getElementById('trainers-grid');
+      if (!grid) return;
+
+      const list = activeTrainerFilter === 'All'
+        ? eliteTrainers
+        : eliteTrainers.filter(t => t.specialty === activeTrainerFilter);
+
+      grid.innerHTML = list.map(t => {
+        const ac = getAccentClasses(t.accent);
+        return `
+          <div class="glass-panel rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 border border-white/10 ${ac.hoverBorder} group">
+            <div>
+              <!-- Stylized Portrait Header -->
+              <div class="relative h-56 bg-gradient-to-br from-graphite via-carbon to-obsidian overflow-hidden cursor-pointer" onclick="openTrainerModal('${t.id}')">
+                <div class="absolute top-0 left-0 right-0 h-1 ${ac.bg} z-20"></div>
+                <img
+                  src="${t.image}"
+                  alt="${t.name}"
+                  onerror="this.style.display='none'"
+                  class="w-full h-full object-cover object-top opacity-80 group-hover:scale-105 transition-transform duration-500"
+                />
+                <!-- Fallback Monogram Behind Image -->
+                <div class="absolute inset-0 -z-10 flex items-center justify-center font-display font-extrabold text-6xl text-white/10">${t.initials}</div>
+                <div class="absolute inset-0 bg-gradient-to-t from-carbon via-carbon/35 to-transparent"></div>
+
+                <!-- Top Badges: Experience & Rating -->
+                <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-10">
+                  <span class="px-2.5 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-white/15 text-[11px] font-mono font-bold text-white">
+                    ${t.experience} EXP
+                  </span>
+                  <span class="px-2.5 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border ${ac.border} text-[11px] font-mono font-bold ${ac.text} flex items-center gap-1">
+                    ★ ${t.rating}
+                  </span>
+                </div>
+
+                <!-- Bottom Name Overlay -->
+                <div class="absolute bottom-3 left-5 right-5 z-10">
+                  <span class="text-[10px] font-bold uppercase tracking-widest ${ac.text}">${t.specialty}</span>
+                  <h3 class="font-display font-extrabold text-2xl text-white leading-tight">${t.name}</h3>
+                  <p class="text-xs text-zinc-300 font-medium">${t.title}</p>
+                </div>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-5 sm:p-6 space-y-4">
+                <div class="flex items-center justify-between text-xs text-zinc-400">
+                  <span class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 ${ac.text}"></i> ${t.hub}</span>
+                  <span class="font-mono text-zinc-300 font-semibold">${t.clients} Coached</span>
+                </div>
+
+                <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">${t.shortBio}</p>
+
+                <!-- Highlighted Achievement Chips -->
+                <div class="space-y-1.5">
+                  ${t.topAchievements.map(ach => `
+                    <div class="flex items-center gap-2 text-xs font-semibold text-zinc-200 bg-obsidian/70 border border-white/5 rounded-xl px-3 py-1.5">
+                      <i data-lucide="award" class="w-3.5 h-3.5 ${ac.text} shrink-0"></i>
+                      <span>${ach}</span>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <!-- Specialty Skill Tags -->
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  ${t.skills.map(s => `<span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300">${s}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Card Actions -->
+            <div class="px-5 sm:px-6 pb-6 pt-2 flex gap-2.5">
+              <button onclick="openTrainerModal('${t.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold text-xs uppercase tracking-wider transition-all cursor-pointer">
+                View Dossier
+              </button>
+              <button onclick="bookWithTrainer('${t.id}')" class="flex-1 py-2.5 px-3 rounded-xl ${ac.bg} text-obsidian font-extrabold text-xs uppercase tracking-wider hover:opacity-90 transition-all cursor-pointer">
+                Book 1-on-1
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function openTrainerModal(trainerId) {
+      const t = eliteTrainers.find(tr => tr.id === trainerId);
+      if (!t) return;
+      const ac = getAccentClasses(t.accent);
+
+      const content = document.getElementById('trainer-modal-content');
+      content.innerHTML = `
+        <div class="space-y-7">
+          <!-- Header Profile -->
+          <div class="flex flex-col sm:flex-row gap-5 items-start sm:items-center border-b border-white/10 pb-6">
+            <div class="w-24 h-24 rounded-2xl overflow-hidden border-2 ${ac.border} bg-obsidian shrink-0 relative">
+              <img src="${t.image}" alt="${t.name}" onerror="this.style.display='none'" class="w-full h-full object-cover object-top" />
+              <div class="absolute inset-0 -z-10 flex items-center justify-center font-display font-extrabold text-2xl ${ac.text}">${t.initials}</div>
+            </div>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full ${ac.bgSoft} ${ac.text} border ${ac.border}">${t.specialty}</span>
+                <span class="text-xs font-mono font-bold text-white">★ ${t.rating} • ${t.experience} Exp • ${t.clients} Clients</span>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white">${t.name}</h3>
+              <p class="text-sm text-zinc-300 font-medium">${t.title} — <span class="text-zinc-400">${t.hub}</span></p>
+            </div>
+          </div>
+
+          <!-- Bio & Signature Philosophy -->
+          <div class="space-y-4">
+            <p class="text-sm text-zinc-300 leading-relaxed">${t.fullBio}</p>
+            <blockquote class="p-4 rounded-2xl bg-obsidian/90 border-l-4 ${ac.border} italic text-sm text-zinc-200">
+              "${t.philosophy}"
+            </blockquote>
+          </div>
+
+          <!-- 2-Column Details: Achievements Timeline & Specialization Meters -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Career Achievements Timeline -->
+            <div class="bg-obsidian/70 border border-white/10 rounded-2xl p-5">
+              <h4 class="text-xs font-bold uppercase tracking-widest ${ac.text} mb-4 flex items-center gap-2">
+                <i data-lucide="trophy" class="w-4 h-4"></i> Career Achievements & Milestones
+              </h4>
+              <div class="space-y-4 border-l border-white/10 pl-4">
+                ${t.timeline.map(item => `
+                  <div class="relative">
+                    <span class="w-2.5 h-2.5 rounded-full ${ac.bg} absolute -left-[21px] top-1"></span>
+                    <span class="text-[11px] font-mono font-bold ${ac.text} block">${item.year}</span>
+                    <p class="text-xs text-zinc-200 mt-0.5 leading-relaxed">${item.event}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Performance Specialization Meters -->
+            <div class="bg-obsidian/70 border border-white/10 rounded-2xl p-5 flex flex-col justify-between space-y-5">
+              <div>
+                <h4 class="text-xs font-bold uppercase tracking-widest ${ac.text} mb-4 flex items-center gap-2">
+                  <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Performance Specializations
+                </h4>
+                <div class="space-y-3">
+                  ${Object.entries(t.meters).map(([label, val]) => `
+                    <div>
+                      <div class="flex justify-between text-xs mb-1">
+                        <span class="text-zinc-300 font-semibold">${label}</span>
+                        <span class="font-mono font-bold text-white">${val}/100</span>
+                      </div>
+                      <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden">
+                        <div class="h-full ${ac.bg} rounded-full transition-all duration-700" style="width: ${val}%"></div>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Verified Credentials -->
+              <div class="pt-3 border-t border-white/10">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-zinc-400 block mb-2">Verified Credentials</span>
+                <div class="flex flex-wrap gap-1.5">
+                  ${t.certifications.map(cert => `
+                    <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-zinc-200 flex items-center gap-1">
+                      <i data-lucide="badge-check" class="w-3.5 h-3.5 ${ac.text}"></i> ${cert}
+                    </span>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Weekly Schedule & Direct Booking CTA -->
+          <div class="bg-obsidian/80 border border-white/10 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-2">Weekly Classes & PT Slots</h4>
+              <ul class="space-y-1 text-xs text-zinc-200">
+                ${t.schedule.map(s => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full ${ac.bg}"></span> ${s}</li>`).join('')}
+              </ul>
+            </div>
+            <button onclick="bookWithTrainer('${t.id}')" class="px-6 py-3.5 rounded-xl ${ac.bg} text-obsidian font-extrabold text-xs uppercase tracking-wider hover:opacity-90 transition-all cursor-pointer shrink-0">
+              Book Free 1-on-1 Assessment with ${t.name.split(' ')[0]}
+            </button>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('trainer-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeTrainerModal() {
+      const modal = document.getElementById('trainer-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function bookWithTrainer(trainerId) {
+      const t = eliteTrainers.find(tr => tr.id === trainerId);
+      if (!t) return;
+      closeTrainerModal();
+
+      const coachSel = document.getElementById('trial-coach');
+      if (coachSel) {
+        coachSel.value = t.name;
+        coachSel.classList.add('border-volt', 'ring-2', 'ring-volt/40');
+        setTimeout(() => coachSel.classList.remove('ring-2', 'ring-volt/40'), 2200);
+      }
+
+      document.getElementById('trial-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast(`Pre-selected ${t.name} for your free 1-on-1 assessment!`, t.accent === 'cyber' ? 'cyber' : 'volt');
+    }
+
+    function populateTrialCoachDropdown() {
+      const sel = document.getElementById('trial-coach');
+      if (!sel) return;
+      sel.innerHTML = `<option value="Any Certified Coach" class="bg-carbon text-white">Any Certified APEX Coach</option>` +
+        eliteTrainers.map(t => `<option value="${t.name}" class="bg-carbon text-white">${t.name} — ${t.specialty}</option>`).join('');
+    }
+
+    // =========================================================
+    // 5. TIERED MEMBERSHIP PRICING & CHECKOUT MODAL
+    // =========================================================
+    function setBillingCycle(cycle) {
+      billingCycle = cycle;
+      const mBtn = document.getElementById('toggle-monthly');
+      const aBtn = document.getElementById('toggle-annual');
+
+      if (cycle === 'monthly') {
+        mBtn.className = 'px-5 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-volt text-obsidian shadow-volt-glow transition-all cursor-pointer';
+        aBtn.className = 'px-5 py-2 rounded-full text-xs sm:text-sm font-bold text-zinc-400 hover:text-white transition-all cursor-pointer flex items-center gap-2';
+      } else {
+        aBtn.className = 'px-5 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-volt text-obsidian shadow-volt-glow transition-all cursor-pointer flex items-center gap-2';
+        mBtn.className = 'px-5 py-2 rounded-full text-xs sm:text-sm font-bold text-zinc-400 hover:text-white transition-all cursor-pointer';
+      }
+      renderPricing();
+    }
+
+    function renderPricing() {
+      const grid = document.getElementById('pricing-grid');
+      const mult = cityData[activeCity].priceMultiplier;
+
+      grid.innerHTML = basePlans.map(plan => {
+        const monthlyPrice = Math.round((plan.monthlyBase * mult) / 10) * 10;
+        const effectiveMonthly = billingCycle === 'annual' ? Math.round((monthlyPrice * 0.75) / 10) * 10 : monthlyPrice;
+        const billedTotal = billingCycle === 'annual' ? effectiveMonthly * 12 : effectiveMonthly;
+
+        return `
+          <div class="rounded-3xl p-7 sm:p-8 flex flex-col justify-between relative transition-all duration-300 ${
+            plan.popular
+              ? 'bg-gradient-to-b from-[#171A10] via-carbon to-carbon border-2 border-volt shadow-volt-glow lg:-translate-y-2'
+              : 'glass-panel hover:border-white/20'
+          }">
+            ${plan.popular ? `
+              <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-volt text-obsidian text-[11px] font-extrabold uppercase tracking-widest whitespace-nowrap shadow-volt-glow">
+                MOST POPULAR • BEST VALUE
+              </div>
+            ` : ''}
+
+            <div>
+              <h3 class="font-display font-extrabold text-2xl text-white uppercase">${plan.name}</h3>
+              <p class="text-xs text-zinc-400 mt-1">${plan.tagline}</p>
+
+              <div class="mt-6 pb-6 border-b border-white/10">
+                <div class="flex items-baseline gap-1.5">
+                  <span class="font-display font-extrabold text-4xl sm:text-5xl ${plan.popular ? 'text-volt' : 'text-white'}">₹${effectiveMonthly.toLocaleString('en-IN')}</span>
+                  <span class="text-xs text-zinc-400 font-semibold">/ month</span>
+                </div>
+                <p class="text-xs text-zinc-500 mt-1.5">
+                  ${billingCycle === 'annual' ? `Billed annually at ₹${billedTotal.toLocaleString('en-IN')}` : 'Billed monthly • Cancel anytime'}
+                </p>
+              </div>
+
+              <ul class="mt-6 space-y-3.5">
+                ${plan.features.map(f => `
+                  <li class="flex items-start gap-2.5 text-sm text-zinc-200">
+                    <i data-lucide="check" class="w-4 h-4 ${plan.popular ? 'text-volt' : 'text-cyber'} shrink-0 mt-0.5"></i>
+                    <span>${f}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <button
+              onclick="openCheckoutModal('${plan.name}', ${billedTotal})"
+              class="mt-8 w-full py-3.5 rounded-xl font-extrabold text-sm uppercase tracking-wider transition-all cursor-pointer ${
+                plan.popular
+                  ? 'bg-volt text-obsidian hover:bg-[#e5ff55] shadow-volt-glow'
+                  : 'bg-white/10 text-white hover:bg-white hover:text-obsidian'
+              }">
+              Choose ${plan.name}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function openCheckoutModal(planName, rawTotal) {
+      checkoutState = {
+        planName: `${planName} (${billingCycle === 'annual' ? 'Annual' : 'Monthly'})`,
+        rawTotal,
+        discount: 0,
+        paymentMethod: 'UPI Autopay'
+      };
+      document.getElementById('checkout-form-view').classList.remove('hidden');
+      document.getElementById('checkout-success-view').classList.add('hidden');
+      document.getElementById('promo-input').value = '';
+      document.getElementById('promo-feedback').classList.add('hidden');
+      document.getElementById('modal-discount-row').classList.add('hidden');
+      updateCheckoutDisplay();
+
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function openCheckoutWithPromo() {
+      setBillingCycle('annual');
+      const mult = cityData[activeCity].priceMultiplier;
+      const eliteAnnual = Math.round(((3499 * mult) * 0.75) / 10) * 10 * 12;
+      openCheckoutModal('ELITE', eliteAnnual);
+      document.getElementById('promo-input').value = 'APEX2500';
+      applyPromoCode();
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function applyPromoCode() {
+      const code = document.getElementById('promo-input').value.trim().toUpperCase();
+      const fb = document.getElementById('promo-feedback');
+      fb.classList.remove('hidden');
+
+      if (code === 'APEX2500') {
+        checkoutState.discount = Math.min(2500, checkoutState.rawTotal - 499);
+        document.getElementById('modal-discount-row').classList.remove('hidden');
+        fb.textContent = '✓ APEX2500 applied! ₹2,500 launch discount unlocked.';
+        fb.className = 'text-xs mt-1.5 text-volt font-semibold';
+      } else {
+        checkoutState.discount = 0;
+        document.getElementById('modal-discount-row').classList.add('hidden');
+        fb.textContent = 'Invalid code. Try APEX2500 for ₹2,500 off.';
+        fb.className = 'text-xs mt-1.5 text-coral font-semibold';
+      }
+      updateCheckoutDisplay();
+    }
+
+    function updateCheckoutDisplay() {
+      document.getElementById('modal-plan-name').textContent = checkoutState.planName;
+      document.getElementById('modal-city-name').textContent = activeCity;
+      document.getElementById('modal-subtotal').textContent = `₹${checkoutState.rawTotal.toLocaleString('en-IN')}`;
+      const finalAmt = Math.max(0, checkoutState.rawTotal - checkoutState.discount);
+      document.getElementById('modal-total').textContent = `₹${finalAmt.toLocaleString('en-IN')}`;
+    }
+
+    function selectPaymentMethod(method) {
+      checkoutState.paymentMethod = method;
+      const upiBtn = document.getElementById('pay-upi');
+      const cardBtn = document.getElementById('pay-card');
+      const activeCls = 'py-2.5 px-3 rounded-xl border border-volt bg-volt/15 text-volt text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer';
+      const inactiveCls = 'py-2.5 px-3 rounded-xl border border-white/10 bg-obsidian text-zinc-300 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer';
+
+      if (method === 'UPI Autopay') {
+        upiBtn.className = activeCls;
+        cardBtn.className = inactiveCls;
+      } else {
+        cardBtn.className = activeCls;
+        upiBtn.className = inactiveCls;
+      }
+    }
+
+    function confirmCheckout() {
+      document.getElementById('checkout-form-view').classList.add('hidden');
+      document.getElementById('checkout-success-view').classList.remove('hidden');
+      document.getElementById('success-plan-label').textContent = checkoutState.planName;
+      document.getElementById('success-pay-method').textContent = checkoutState.paymentMethod;
+      showToast('Membership activated! Welcome to APEX FORGE.', 'volt');
+    }
+
+    // =========================================================
+    // 6. CALORIE, MACRO & BMI TELEMETRY CALCULATOR
+    // =========================================================
+    function setGender(g) {
+      calcGender = g;
+      const mBtn = document.getElementById('gender-male');
+      const fBtn = document.getElementById('gender-female');
+      if (g === 'male') {
+        mBtn.className = 'py-2.5 rounded-xl font-bold text-sm bg-volt text-obsidian transition-all cursor-pointer';
+        fBtn.className = 'py-2.5 rounded-xl font-bold text-sm bg-obsidian border border-white/10 text-zinc-300 hover:border-white/30 transition-all cursor-pointer';
+      } else {
+        fBtn.className = 'py-2.5 rounded-xl font-bold text-sm bg-volt text-obsidian transition-all cursor-pointer';
+        mBtn.className = 'py-2.5 rounded-xl font-bold text-sm bg-obsidian border border-white/10 text-zinc-300 hover:border-white/30 transition-all cursor-pointer';
+      }
+      calculateTelemetry();
+    }
+
+    function setCalcGoal(goal) {
+      calcGoal = goal;
+      document.querySelectorAll('.calc-goal-btn').forEach(btn => {
+        if (btn.dataset.goal === goal) {
+          btn.className = 'calc-goal-btn py-2.5 px-2 rounded-xl text-xs font-extrabold bg-cyber text-obsidian transition-all cursor-pointer';
+        } else {
+          btn.className = 'calc-goal-btn py-2.5 px-2 rounded-xl text-xs font-bold bg-obsidian border border-white/10 text-zinc-300 hover:border-volt/50 transition-all cursor-pointer';
+        }
+      });
+      calculateTelemetry();
+    }
+
+    function calculateTelemetry() {
+      const age = parseInt(document.getElementById('calc-age').value, 10);
+      const height = parseInt(document.getElementById('calc-height').value, 10);
+      const weight = parseInt(document.getElementById('calc-weight').value, 10);
+      const activity = parseFloat(document.getElementById('calc-activity').value);
+
+      document.getElementById('val-age').textContent = age;
+      document.getElementById('val-height').textContent = height;
+      document.getElementById('val-weight').textContent = weight;
+
+      // BMI Calculation
+      const hMeters = height / 100;
+      const bmi = weight / (hMeters * hMeters);
+      document.getElementById('out-bmi').textContent = bmi.toFixed(1);
+
+      const bmiBadge = document.getElementById('out-bmi-badge');
+      let markerPct = ((bmi - 15) / 20) * 100;
+      markerPct = Math.max(4, Math.min(96, markerPct));
+      document.getElementById('bmi-marker').style.left = `${markerPct}%`;
+
+      if (bmi < 18.5) {
+        bmiBadge.textContent = 'Underweight';
+        bmiBadge.className = 'text-xs font-bold px-2 py-0.5 rounded-full bg-cyber/15 text-cyber';
+      } else if (bmi < 25) {
+        bmiBadge.textContent = 'Optimal';
+        bmiBadge.className = 'text-xs font-bold px-2 py-0.5 rounded-full bg-volt/15 text-volt';
+      } else if (bmi < 30) {
+        bmiBadge.textContent = 'Athletic / Over';
+        bmiBadge.className = 'text-xs font-bold px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-300';
+      } else {
+        bmiBadge.textContent = 'High Risk';
+        bmiBadge.className = 'text-xs font-bold px-2 py-0.5 rounded-full bg-coral/15 text-coral';
+      }
+
+      // Mifflin-St Jeor BMR & TDEE
+      const bmr = calcGender === 'male'
+        ? (10 * weight) + (6.25 * height) - (5 * age) + 5
+        : (10 * weight) + (6.25 * height) - (5 * age) - 161;
+      const tdee = Math.round(bmr * activity);
+
+      let target = tdee;
+      let pRatio = 0.30, cRatio = 0.44, fRatio = 0.26;
+      if (calcGoal === 'Fat Loss') {
+        target = Math.round(tdee - 450);
+        pRatio = 0.36; cRatio = 0.38; fRatio = 0.26;
+      } else if (calcGoal === 'Lean Bulk') {
+        target = Math.round(tdee + 300);
+        pRatio = 0.28; cRatio = 0.48; fRatio = 0.24;
+      }
+
+      const proteinG = Math.round((target * pRatio) / 4);
+      const carbsG = Math.round((target * cRatio) / 4);
+      const fatsG = Math.round((target * fRatio) / 9);
+
+      document.getElementById('out-tdee').textContent = tdee.toLocaleString('en-IN');
+      document.getElementById('out-target').textContent = target.toLocaleString('en-IN');
+      document.getElementById('out-goal-note').textContent = `Engineered for ${calcGoal}`;
+
+      document.getElementById('out-protein').textContent = proteinG;
+      document.getElementById('pct-protein').textContent = `${Math.round(pRatio * 100)}%`;
+      document.getElementById('bar-protein').style.width = `${Math.round(pRatio * 100)}%`;
+
+      document.getElementById('out-carbs').textContent = carbsG;
+      document.getElementById('pct-carbs').textContent = `${Math.round(cRatio * 100)}%`;
+      document.getElementById('bar-carbs').style.width = `${Math.round(cRatio * 100)}%`;
+
+      document.getElementById('out-fats').textContent = fatsG;
+      document.getElementById('pct-fats').textContent = `${Math.round(fRatio * 100)}%`;
+      document.getElementById('bar-fats').style.width = `${Math.round(fRatio * 100)}%`;
+    }
+
+    function transferGoalToTrial() {
+      const goalSel = document.getElementById('trial-goal');
+      if (goalSel) goalSel.value = calcGoal;
+      document.getElementById('trial-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast(`Pre-selected "${calcGoal}" for your custom trial plan!`, 'cyber');
+    }
+
+    // =========================================================
+    // 7. FAQ ACCORDION & 2-STEP TRIAL PASS GENERATOR
+    // =========================================================
+    function renderFAQs() {
+      const list = document.getElementById('faq-list');
+      list.innerHTML = faqs.map((item, idx) => `
+        <div class="glass-panel rounded-2xl overflow-hidden">
+          <button onclick="toggleFAQ(${idx})" class="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-white/5 transition-colors cursor-pointer">
+            <span class="text-sm font-bold text-white">${item.q}</span>
+            <i id="faq-icon-${idx}" data-lucide="chevron-down" class="w-4 h-4 text-volt transition-transform duration-200 shrink-0"></i>
+          </button>
+          <div id="faq-body-${idx}" class="hidden px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/5 pt-3">
+            <p>${item.a}</p>
+            <div id="faq-feedback-${idx}" class="mt-3 pt-3 border-t border-white/5 flex items-center gap-3 text-[11px] text-zinc-500">
+              <span>Was this helpful?</span>
+              <button onclick="submitFAQFeedback(${idx}, true)" class="px-2.5 py-0.5 rounded-full border border-white/10 hover:border-volt hover:text-volt transition-colors cursor-pointer">Yes</button>
+              <button onclick="submitFAQFeedback(${idx}, false)" class="px-2.5 py-0.5 rounded-full border border-white/10 hover:border-coral hover:text-coral transition-colors cursor-pointer">No</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function toggleFAQ(idx) {
+      const body = document.getElementById(`faq-body-${idx}`);
+      const icon = document.getElementById(`faq-icon-${idx}`);
+      body.classList.toggle('hidden');
+      icon.classList.toggle('rotate-180');
+    }
+
+    function submitFAQFeedback(idx, isHelpful) {
+      const el = document.getElementById(`faq-feedback-${idx}`);
+      el.innerHTML = isHelpful
+        ? `<span class="text-volt font-semibold">✓ Thanks for your feedback!</span>`
+        : `<span class="text-cyber font-semibold">Thanks — our concierge is ready to help via chat.</span>`;
+    }
+
+    function syncTrialClubDropdown() {
+      const sel = document.getElementById('trial-club');
+      const clubs = cityData[activeCity].clubs;
+      sel.innerHTML = clubs.map(c => `<option value="${c.name}" class="bg-carbon text-white">${c.name}</option>`).join('');
+    }
+
+    function setDefaultTrialDate() {
+      const dateInput = document.getElementById('trial-date');
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      dateInput.value = tomorrow.toISOString().split('T')[0];
+    }
+
+    function goToTrialStep2(e) {
+      e.preventDefault();
+      document.getElementById('trial-step-1').classList.add('hidden');
+      document.getElementById('trial-step-2').classList.remove('hidden');
+      document.getElementById('trial-step-indicator').textContent = 'STEP 2 / 2';
+    }
+
+    function backToTrialStep1() {
+      document.getElementById('trial-step-2').classList.add('hidden');
+      document.getElementById('trial-step-1').classList.remove('hidden');
+      document.getElementById('trial-step-indicator').textContent = 'STEP 1 / 2';
+    }
+
+    function selectTimeSlot(slot) {
+      selectedTimeSlot = slot;
+      document.querySelectorAll('.slot-btn').forEach(btn => {
+        if (btn.dataset.slot === slot) {
+          btn.className = 'slot-btn p-3 rounded-xl border border-volt bg-volt/15 text-volt text-xs font-bold text-center cursor-pointer transition-all';
+        } else {
+          btn.className = 'slot-btn p-3 rounded-xl border border-white/10 bg-obsidian text-zinc-300 text-xs font-bold text-center cursor-pointer transition-all';
+        }
+      });
+    }
+
+    function generateTrialPass(e) {
+      e.preventDefault();
+      const name = document.getElementById('trial-name').value.trim();
+      const club = document.getElementById('trial-club').value;
+      const coach = document.getElementById('trial-coach').value;
+      const date = document.getElementById('trial-date').value;
+      const passId = 'APX-' + Math.floor(10000 + Math.random() * 90000);
+
+      document.getElementById('pass-name').textContent = name;
+      document.getElementById('pass-id').textContent = passId;
+      document.getElementById('pass-club').textContent = club;
+      document.getElementById('pass-date').textContent = date;
+      document.getElementById('pass-slot').textContent = selectedTimeSlot;
+      document.getElementById('pass-coach').textContent = coach;
+
+      document.getElementById('trial-step-2').classList.add('hidden');
+      document.getElementById('trial-pass-result').classList.remove('hidden');
+      document.getElementById('trial-step-indicator').textContent = 'PASS ACTIVE';
+      showToast(`3-Day VIP Pass (${passId}) generated!`, 'volt');
+    }
+
+    function resetTrialForm() {
+      document.getElementById('trial-pass-result').classList.add('hidden');
+      document.getElementById('trial-step-1').classList.remove('hidden');
+      document.getElementById('trial-step-1').reset();
+      document.getElementById('trial-step-indicator').textContent = 'STEP 1 / 2';
+    }
+
+    // =========================================================
+    // 8. TOAST NOTIFICATIONS
+    // =========================================================
+    function showToast(message, accent = 'volt') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const borderClass = accent === 'cyber' ? 'border-cyber/50 text-cyber' : 'border-volt/50 text-volt';
+
+      toast.className = `toast-enter pointer-events-auto glass-panel rounded-2xl px-4 py-3.5 border ${borderClass} shadow-2xl flex items-center gap-3 text-xs sm:text-sm font-semibold`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${accent === 'cyber' ? 'bg-cyber' : 'bg-volt'} shrink-0"></span>
+        <span class="text-white">${message}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(120%)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
